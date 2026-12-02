@@ -2798,13 +2798,17 @@
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
                 cloudReady = true;
+
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else if (!auth.currentUser) {
+                        await signInAnonymously(auth);
+                    }
+                } catch (anonErr) {
+                    // حتى لو لم يتم تفعيل Anonymous في Firebase، يظل تسجيل Google وFirestore متاحين
+                }
 
                 // الاستماع الفوري لقائمة الطلاب والسكور
                 onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'coptic_players'), (snap) => {
@@ -3500,7 +3504,7 @@
         // تسجيل الدخول بحساب Google عبر Firebase Auth
         document.getElementById('googleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!cloudReady || !auth) {
+            if (!auth) {
                 playChime('error');
                 showToast('ℹ️', 'تسجيل Google يعمل عند نشر الموقع أونلاين؛ يمكنك الدخول بالاسم والرقم السري الآن!');
                 document.getElementById('studentNameInput').focus();
@@ -3532,6 +3536,7 @@
                 }
             }
         });
+
 
         window.openAccountModal = function() {
             updateActiveAccountCardUI();
@@ -4065,7 +4070,7 @@
         
         document.getElementById('adminGoogleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!cloudReady || !auth) {
+            if (!auth) {
                 playChime('error');
                 showToast('ℹ️', 'تسجيل Gmail للمشرف يعمل عند نشر الموقع أونلاين؛ استخدم كلمة المرور الآن!');
                 return;
