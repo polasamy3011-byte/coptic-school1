@@ -2022,7 +2022,7 @@
                         <div class="pt-3 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                             <div>
                                 <label class="text-xs font-extrabold text-slate-700 block mb-1">بريد Gmail للمشرف الرئيسي (للدخول بجوجل):</label>
-                                <input type="email" id="superAdminEmailInput" dir="ltr" placeholder="example@gmail.com" class="w-full bg-white border-2 border-indigo-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
+                                <input type="email" id="superAdminEmailInput" dir="ltr" value="pola.elmukhtar.3011@gmail.com" readonly class="w-full bg-slate-100 border-2 border-indigo-300 rounded-xl px-3 py-2 text-sm font-black text-indigo-950 cursor-default" />
                             </div>
                             <div>
                                 <label class="text-xs font-extrabold text-slate-700 block mb-1">كلمة مرور احتياطية للمشرف الرئيسي:</label>
@@ -2648,8 +2648,8 @@
         const SUBADMINS_STORAGE_KEY = 'coptic_school_subadmins_v9';
         const ADMIN_LOCKOUT_KEY = 'coptic_admin_lockout_v9';
         let adminPinHash = null;
-        let superAdminEmail = '';
-        const SUPER_ADMIN_EMAIL_KEY = 'coptic_super_admin_email_v10';
+        const OWNER_SUPER_ADMIN_EMAIL = 'pola.elmukhtar.3011@gmail.com';
+        let superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
         let adminLegacyPin = null;
         let playersLoaded = false;
         let adminSettingsLoaded = false;
@@ -2861,8 +2861,8 @@
                     if (docSnap.exists()) {
                         const s = docSnap.data();
                         if (s.adminPinHash) adminPinHash = s.adminPinHash;
-                        if (s.superAdminEmail) { superAdminEmail = String(s.superAdminEmail).trim().toLowerCase(); try { localStorage.setItem(SUPER_ADMIN_EMAIL_KEY, superAdminEmail); } catch(e){} }
                         else if (s.adminPin) adminLegacyPin = String(s.adminPin);
+                        superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
                         if (Array.isArray(s.subAdmins)) {
                             subAdminsList = s.subAdmins;
                             saveSubAdminsLocal();
@@ -3987,7 +3987,7 @@
         }
 
         function loadSubAdminsLocal() {
-            try { const em = localStorage.getItem(SUPER_ADMIN_EMAIL_KEY); if (em) superAdminEmail = em.trim().toLowerCase(); } catch(e) {}
+            superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
             try {
                 const raw = localStorage.getItem(SUBADMINS_STORAGE_KEY);
                 if (raw) {
@@ -4092,33 +4092,15 @@
                 provider.setCustomParameters({ prompt: 'select_account' });
                 const res = await signInWithPopup(auth, provider);
                 const user = res.user;
-                const email = (user && user.email ? user.email.trim().toLowerCase() : '');
+                const email = (user && user.email && user.emailVerified !== false ? user.email.trim().toLowerCase() : '');
                 if (!email) {
                     playChime('error');
                     showToast('❌', 'تعذر قراءة بريد Gmail من الحساب');
                     return;
                 }
 
-                // 1) أول مرة: ربط بريد المشرف الرئيسي تلقائياً إذا لم يكن مضبوطاً
-                if (!superAdminEmail) {
-                    superAdminEmail = email;
-                    try { localStorage.setItem(SUPER_ADMIN_EMAIL_KEY, superAdminEmail); } catch (e) {}
-                    if (db && auth.currentUser) {
-                        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_settings', 'global'), { superAdminEmail }, { merge: true }).catch(() => {});
-                    }
-                    clearAdminFailPersistent();
-                    isAdminAuthenticated = true;
-                    adminRole = 'super';
-                    currentAdminProfile = { name: user.displayName || 'المشرف الرئيسي', email };
-                    closeAdminGate();
-                    playChime('win');
-                    showToast('👑', `تم تعيين ${email} كبريد المشرف الرئيسي بنجاح!`);
-                    openAdminDashboard();
-                    return;
-                }
-
-                // 2) دخول المشرف الرئيسي
-                if (email === superAdminEmail) {
+                // 1) التحقق الصارم من بريد المالك الرئيسي فقط (لا يمكن لأي شخص آخر أخذ الصلاحية)
+                if (email === OWNER_SUPER_ADMIN_EMAIL) {
                     clearAdminFailPersistent();
                     isAdminAuthenticated = true;
                     adminRole = 'super';
@@ -4578,9 +4560,7 @@
             playChime('win');
             showToast('💾', 'تم حفظ قواعد السكور وإعدادات المشرف!');
 
-            const newSuperEmail = (document.getElementById('superAdminEmailInput')?.value || '').trim().toLowerCase();
-            superAdminEmail = newSuperEmail;
-            try { localStorage.setItem(SUPER_ADMIN_EMAIL_KEY, superAdminEmail); } catch (e) {}
+            superAdminEmail = OWNER_SUPER_ADMIN_EMAIL;
 
             if (cloudReady && db && auth && auth.currentUser) {
                 setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_settings', 'global'), {
