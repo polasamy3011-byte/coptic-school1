@@ -2790,7 +2790,8 @@
             measurementId: "G-745067E8EP"
         };
 
-        async function initCloudSync() {
+        function ensureFirebaseInitialized() {
+            if (auth && db) return true;
             try {
                 const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
                     ? JSON.parse(__firebase_config)
@@ -2799,6 +2800,17 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
                 cloudReady = true;
+                return true;
+            } catch (e) {
+                console.error('Firebase init error:', e);
+                return false;
+            }
+        }
+        ensureFirebaseInitialized();
+
+        async function initCloudSync() {
+            try {
+                if (!ensureFirebaseInitialized()) return;
 
                 try {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -3504,9 +3516,9 @@
         // تسجيل الدخول بحساب Google عبر Firebase Auth
         document.getElementById('googleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!auth) {
+            if (!ensureFirebaseInitialized() || !auth) {
                 playChime('error');
-                showToast('ℹ️', 'تسجيل Google يعمل عند نشر الموقع أونلاين؛ يمكنك الدخول بالاسم والرقم السري الآن!');
+                showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الإنترنت أو سجّل بالاسم والرقم السري');
                 document.getElementById('studentNameInput').focus();
                 return;
             }
@@ -4070,9 +4082,9 @@
         
         document.getElementById('adminGoogleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!auth) {
+            if (!ensureFirebaseInitialized() || !auth) {
                 playChime('error');
-                showToast('ℹ️', 'تسجيل Gmail للمشرف يعمل عند نشر الموقع أونلاين؛ استخدم كلمة المرور الآن!');
+                showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الاتصال بالإنترنت أو استخدم كلمة المرور');
                 return;
             }
             try {
@@ -4139,7 +4151,7 @@
             } catch (err) {
                 playChime('error');
                 if (err && err.code !== 'auth/popup-closed-by-user') {
-                    showToast('⚠️', 'تعذر إتمام تسجيل الدخول بجوجل، جرّب كلمة المرور');
+                    showToast('⚠️', `تعذر دخول جوجل: ${err.code || err.message || 'جرّب كلمة المرور'}`);
                 }
             }
         });
