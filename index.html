@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>مدرسة القبطي الصغيرة | تعلم اللغة القبطية للأطفال</title>
     
     <!-- Tailwind CSS v3.4 مُجمَّع مسبقاً ومدمج (بدل CDN) -->
@@ -163,6 +163,15 @@
         .hymn-word-pill.active-word .phonetic-sub {
             color: #1E1B4B !important;
         }
+        /* ضبط أبعاد الواجهة للهاتف وتطبيق الأندرويد */
+        @supports (padding: env(safe-area-inset-top)) {
+            header { padding-top: env(safe-area-inset-top); }
+            footer { padding-bottom: calc(0.875rem + env(safe-area-inset-bottom)); }
+        }
+        @media (max-width: 640px) {
+            input, textarea, select { font-size: 16px !important; }
+            .manuscript-card { border-width: 2px; }
+        }
         @media (min-width: 1024px) {
             .lg\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
         }
@@ -322,6 +331,11 @@
             </div>
         </nav>
     </header>
+
+    <!-- مؤشر وضع الأوفلاين والاتصال التلقائي -->
+    <div id="offlineStatusBar" class="hidden bg-amber-500 text-indigo-950 text-center py-1.5 px-3 text-xs font-black border-b-2 border-indigo-950 shadow-sm">
+        📡 أنت تعمل الآن بدون إنترنت (أوفلاين) — سيتم حفظ تقدمك ونقاطك ومزامنتها تلقائياً فور عودة النت!
+    </div>
 
     <!-- ==========================================
          شريط الشخصية المرشدة (طائر أبو منجل الصغير "توت")
@@ -2302,9 +2316,30 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // تحميل مكتبات Firebase ديناميكياً عند توفر الإنترنت فقط حتى يعمل التطبيق 100% أوفلاين من أول ثانية
+        let fbMod = null;
+        let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, onAuthStateChanged;
+        let getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, deleteField;
+
+        async function loadFirebaseSDK() {
+            if (fbMod) return true;
+            if (!navigator.onLine) return false;
+            try {
+                const [appSdk, authSdk, fsSdk] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                ({ initializeApp } = appSdk);
+                ({ getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, onAuthStateChanged } = authSdk);
+                ({ getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, deleteField } = fsSdk);
+                fbMod = true;
+                return true;
+            } catch (err) {
+                console.warn('Offline mode: Firebase SDK deferred until online', err);
+                return false;
+            }
+        }
 
         /* =====================================================================
            1. بيانات الأبجدية القبطية الكاملة (32 حرفاً مطابقة للصورة وألوانها وقواعدها)
@@ -2791,15 +2826,23 @@
             measurementId: "G-745067E8EP"
         };
 
-        function ensureFirebaseInitialized() {
+        async function ensureFirebaseInitialized() {
             if (auth && db) return true;
+            if (!(await loadFirebaseSDK())) return false;
             try {
                 const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
                     ? JSON.parse(__firebase_config)
                     : EMBEDDED_FIREBASE_CONFIG;
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
-                db = getFirestore(app);
+                setPersistence(auth, browserLocalPersistence).catch(() => {});
+                try {
+                    db = initializeFirestore(app, {
+                        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+                    });
+                } catch (fsErr) {
+                    db = getFirestore(app);
+                }
                 cloudReady = true;
                 return true;
             } catch (e) {
@@ -2807,20 +2850,40 @@
                 return false;
             }
         }
-        ensureFirebaseInitialized();
 
         async function initCloudSync() {
+            if (cloudReady && db && auth) return;
             try {
-                if (!ensureFirebaseInitialized()) return;
+                if (!(await ensureFirebaseInitialized())) return;
+
+                // استعادة جلسة Google المرتبطة بالهاتف تلقائياً وعدم نسيانها
+                try {
+                    const redir = await getRedirectResult(auth);
+                    if (redir && redir.user && !redir.user.isAnonymous) {
+                        const u = redir.user;
+                        const dName = (u.displayName || u.email?.split('@')[0] || 'بطل قبطي').trim();
+                        loginAsStudent(dName, null, 'google_' + u.uid, null, { email: u.email || '', authProvider: 'google' });
+                    }
+                } catch (redirErr) {}
+
+                onAuthStateChanged(auth, (u) => {
+                    if (u && !u.isAnonymous) {
+                        const gId = 'google_' + u.uid;
+                        if (currentStudentId !== gId) {
+                            const dName = (u.displayName || u.email?.split('@')[0] || 'بطل قبطي').trim();
+                            loginAsStudent(dName, null, gId, null, { email: u.email || '', authProvider: 'google' });
+                        }
+                    }
+                });
 
                 try {
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
-                    } else if (!auth.currentUser) {
+                    } else if (!auth.currentUser && navigator.onLine) {
                         await signInAnonymously(auth);
                     }
                 } catch (anonErr) {
-                    // حتى لو لم يتم تفعيل Anonymous في Firebase، يظل تسجيل Google وFirestore متاحين
+                    // حتى لو لم يتم تفعيل Anonymous أو كان الجهاز أوفلاين، يظل التطبيق وحساب Google المحفوظ متاحين
                 }
 
                 // الاستماع الفوري لقائمة الطلاب والسكور
@@ -3517,7 +3580,7 @@
         // تسجيل الدخول بحساب Google عبر Firebase Auth
         document.getElementById('googleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!ensureFirebaseInitialized() || !auth) {
+            if (!(await ensureFirebaseInitialized()) || !auth) {
                 playChime('error');
                 showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الإنترنت أو سجّل بالاسم والرقم السري');
                 document.getElementById('studentNameInput').focus();
@@ -3526,7 +3589,16 @@
             try {
                 const provider = new GoogleAuthProvider();
                 provider.setCustomParameters({ prompt: 'select_account' });
-                const result = await signInWithPopup(auth, provider);
+                let result;
+                try {
+                    result = await signInWithPopup(auth, provider);
+                } catch (popErr) {
+                    if (popErr && (popErr.code === 'auth/popup-blocked' || popErr.code === 'auth/operation-not-supported-in-this-environment')) {
+                        await signInWithRedirect(auth, provider);
+                        return;
+                    }
+                    throw popErr;
+                }
                 const user = result.user;
                 if (!user) return;
                 const displayName = (user.displayName || user.email?.split('@')[0] || 'بطل قبطي').trim();
@@ -4083,7 +4155,7 @@
         
         document.getElementById('adminGoogleSignInBtn').addEventListener('click', async () => {
             playChime('tap');
-            if (!ensureFirebaseInitialized() || !auth) {
+            if (!(await ensureFirebaseInitialized()) || !auth) {
                 playChime('error');
                 showToast('⚠️', 'تعذر الاتصال بخدمة Google، تأكد من الاتصال بالإنترنت أو استخدم كلمة المرور');
                 return;
@@ -4091,7 +4163,16 @@
             try {
                 const provider = new GoogleAuthProvider();
                 provider.setCustomParameters({ prompt: 'select_account' });
-                const res = await signInWithPopup(auth, provider);
+                let res;
+                try {
+                    res = await signInWithPopup(auth, provider);
+                } catch (popErr) {
+                    if (popErr && (popErr.code === 'auth/popup-blocked' || popErr.code === 'auth/operation-not-supported-in-this-environment')) {
+                        await signInWithRedirect(auth, provider);
+                        return;
+                    }
+                    throw popErr;
+                }
                 const user = res.user;
                 const email = (user && user.email && user.emailVerified !== false ? user.email.trim().toLowerCase() : '');
                 if (!email) {
@@ -7306,6 +7387,39 @@
                 resizeTracingCanvas();
             });
         });
+
+        /* =====================================================================
+           15. وضع الأوفلاين والمزامنة التلقائية عند عودة الإنترنت + Service Worker
+           ===================================================================== */
+        function updateOnlineStatusUI() {
+            const bar = document.getElementById('offlineStatusBar');
+            if (!bar) return;
+            bar.classList.toggle('hidden', navigator.onLine);
+        }
+        window.addEventListener('online', async () => {
+            updateOnlineStatusUI();
+            showToast('🌐', 'عاد الاتصال بالإنترنت! جاري الاتصال بالسيرفر ومزامنة بياناتك...');
+            if (!cloudReady) {
+                await initCloudSync();
+            }
+            if (cloudReady && db && auth) {
+                try {
+                    if (!auth.currentUser) await signInAnonymously(auth).catch(() => {});
+                    if (currentStudentId && playersDirectory.has(currentStudentId) && auth.currentUser) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_players', currentStudentId), playersDirectory.get(currentStudentId), { merge: true });
+                    }
+                } catch (e) {}
+            }
+        });
+        window.addEventListener('offline', () => {
+            updateOnlineStatusUI();
+            showToast('📡', 'انقطع الإنترنت — يمكنك المتابعة أوفلاين وسيتم الحفظ تلقائياً');
+        });
+        updateOnlineStatusUI();
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
     </script>
 </body>
 </html>
