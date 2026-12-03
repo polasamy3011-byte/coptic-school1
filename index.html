@@ -168,6 +168,7 @@
         }
     </style>
     <style id="v6-styles">
+        .h-\[320px\] { height: 320px; }
         .h-\[380px\] { height: 380px; }
         .perspective-1000 { perspective: 1000px; }
         .memory-card-inner {
@@ -538,7 +539,7 @@
                 <!-- منطقة الرسم والأدوات -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                     <!-- لوحة الرسم Canvas -->
-                    <div class="lg:col-span-9 bg-[#FFFDF7] border-4 border-indigo-900/20 rounded-3xl overflow-hidden shadow-inner relative h-[260px] sm:h-[360px] lg:h-[390px]" id="canvasWrapper">
+                    <div class="lg:col-span-9 bg-[#FFFDF7] border-4 border-indigo-900/20 rounded-3xl overflow-hidden shadow-inner relative h-[320px] sm:h-[360px] lg:h-[390px]" id="canvasWrapper">
                         <canvas id="tracingCanvas" class="w-full h-full block"></canvas>
                     </div>
 
@@ -4842,8 +4843,8 @@
 
             // رسم الحرف المنقّط للتتبع
             const item = COPTIC_ALPHABET[currentLetterIndex];
-            const guideText = customTraceWord || `${item.upper}  ${item.lower}`;
-            const fontSize = customTraceWord ? Math.min(w * 0.16, 110) : Math.min(w * 0.28, 175);
+            const guideText = customTraceWord || `${item.upper} ${item.lower}`;
+            const fontSize = customTraceWord ? Math.min(w * 0.22, h * 0.55, 130) : Math.min(w * 0.38, h * 0.72, 220);
 
             ctx.save();
             ctx.font = `${fontSize}px CopticChurchClassic, NotoSansCopticFallback, serif`;
