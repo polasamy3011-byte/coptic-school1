@@ -5928,7 +5928,10 @@
             if (cloudReady && db && auth && auth.currentUser) {
                 try {
                     await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_settings', 'site_v5'), siteCustomization, { merge: true });
-                } catch (e) {}
+                } catch (e) {
+                    console.error('Cloud save error:', e);
+                    showToast('⚠️', 'تم الحفظ على جهازك فقط — تأكد من نشر Firestore Rules ليظهر للجميع');
+                }
             }
         }
 
@@ -5939,8 +5942,9 @@
             const titleEl = document.getElementById('apkBannerTitle');
             const subEl = document.getElementById('apkBannerSubtitle');
             if (!banner || !link) return;
-            const url = (siteCustomization.apkUrl || '').trim();
-            if (!apkBannerDismissedSession && siteCustomization.apkEnabled && /^https?:\/\//i.test(url)) {
+            let url = (siteCustomization.apkUrl || '').trim();
+            if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+            if (!apkBannerDismissedSession && siteCustomization.apkEnabled && url) {
                 link.href = url;
                 if (titleEl) titleEl.textContent = siteCustomization.apkTitle || 'تطبيق مدرسة القبطي الصغيرة للأندرويد (APK)';
                 if (subEl) subEl.textContent = siteCustomization.apkSubtitle || 'ثبّت التطبيق على موبايلك وتعلّم القبطية بسهولة في أي وقت!';
@@ -5949,6 +5953,10 @@
                 banner.classList.add('hidden');
             }
         }
+        document.getElementById('adminApkUrlInput')?.addEventListener('input', (e) => {
+            const chk = document.getElementById('adminApkEnabledInput');
+            if (chk && e.target.value.trim().length > 5) chk.checked = true;
+        });
         document.getElementById('closeApkBannerBtn').addEventListener('click', () => {
             apkBannerDismissedSession = true;
             renderApkAnnouncementBanner();
@@ -6240,8 +6248,10 @@
             siteCustomization.bishopTitle = document.getElementById('adminBishopTitleInput').value.trim();
             siteCustomization.bishopText = document.getElementById('adminBishopTextInput').value.trim() || siteCustomization.bishopText;
             siteCustomization.signatureMode = document.getElementById('sigModeCustom').checked && siteCustomization.signatureImage ? 'custom' : 'calligraphic';
+            let rawApkUrl = (document.getElementById('adminApkUrlInput')?.value || '').trim();
+            if (rawApkUrl && !/^https?:\/\//i.test(rawApkUrl)) rawApkUrl = 'https://' + rawApkUrl;
+            siteCustomization.apkUrl = rawApkUrl;
             siteCustomization.apkEnabled = Boolean(document.getElementById('adminApkEnabledInput')?.checked);
-            siteCustomization.apkUrl = (document.getElementById('adminApkUrlInput')?.value || '').trim();
             siteCustomization.apkTitle = (document.getElementById('adminApkTitleInput')?.value || '').trim() || 'تطبيق مدرسة القبطي الصغيرة للأندرويد (APK)';
             siteCustomization.apkSubtitle = (document.getElementById('adminApkSubtitleInput')?.value || '').trim() || 'ثبّت التطبيق على موبايلك وتعلّم القبطية بسهولة في أي وقت!';
             apkBannerDismissedSession = false;
