@@ -380,6 +380,27 @@
     </div>
 
 
+
+    <!-- شريط تثبيت التطبيق المباشر على الموبايل (PWA - بدون مواقع خارجية) -->
+    <div id="pwaNativeInstallBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
+        <div class="bg-gradient-to-l from-indigo-950 via-blue-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-amber-400 text-indigo-950 flex items-center justify-center text-2xl shrink-0 shadow">📲</div>
+                <div class="min-w-0">
+                    <h4 class="text-xs sm:text-base font-black text-amber-300 truncate">ثبّت تطبيق «مدرسة القبطي الصغيرة» على موبايلك</h4>
+                    <p class="text-[11px] sm:text-xs font-bold text-blue-100 truncate">يفتح من الشاشة الرئيسية بأيقونة التطبيق، يعمل أوفلاين، ومرتبط بحساب Google!</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="pwaInstallNowBtn" class="kid-btn bg-emerald-500 hover:bg-emerald-600 text-white border border-white rounded-2xl px-4 py-2 text-xs sm:text-sm font-black flex items-center gap-1.5 shadow">
+                    <span>⬇️</span>
+                    <span>تثبيت التطبيق الآن</span>
+                </button>
+                <button type="button" id="closePwaBannerBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-600 text-white font-black text-xs flex items-center justify-center" title="إخفاء">✕</button>
+            </div>
+        </div>
+    </div>
+
     <!-- شريط إعلان تحميل تطبيق الأندرويد (APK) -->
     <div id="apkAnnouncementBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
         <div class="bg-gradient-to-l from-indigo-950 via-blue-900 to-indigo-950 text-white border-2 border-amber-400 rounded-3xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-3 shadow-md relative">
@@ -7422,6 +7443,58 @@
         if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
+
+        // تثبيت التطبيق مباشرة من المتصفح (PWA Native Install) بدون مواقع خارجية
+        let deferredInstallPrompt = null;
+        const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const pwaBanner = document.getElementById('pwaNativeInstallBanner');
+
+        if (!isStandaloneMode && pwaBanner && location.protocol.startsWith('http')) {
+            // إظهار الشريط تلقائياً على الموبايل ما لم يُخفه المستخدم
+            if (!sessionStorage.getItem('pwa_banner_closed')) {
+                pwaBanner.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            if (!isStandaloneMode && pwaBanner && !sessionStorage.getItem('pwa_banner_closed')) {
+                pwaBanner.classList.remove('hidden');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            if (pwaBanner) pwaBanner.classList.add('hidden');
+            playChime('win');
+            showToast('🎉', 'تم تثبيت «مدرسة القبطي الصغيرة» على جهازك بنجاح!');
+        });
+
+        document.getElementById('pwaInstallNowBtn')?.addEventListener('click', async () => {
+            playChime('tap');
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice && choice.outcome === 'accepted') {
+                    pwaBanner.classList.add('hidden');
+                }
+                deferredInstallPrompt = null;
+            } else {
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                if (isIOS) {
+                    showToast('📲', 'في سفاري: اضغط زر المشاركة (⬆️) بالأسفل ثم «إضافة إلى الشاشة الرئيسية»');
+                } else {
+                    showToast('📲', 'من قائمة Chrome بالأعلى (⋮) اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+                }
+            }
+        });
+
+        document.getElementById('closePwaBannerBtn')?.addEventListener('click', () => {
+            sessionStorage.setItem('pwa_banner_closed', '1');
+            if (pwaBanner) pwaBanner.classList.add('hidden');
+            playChime('tap');
+        });
     </script>
 </body>
 </html>
