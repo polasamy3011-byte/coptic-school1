@@ -1,9 +1,10 @@
 {
+  "id": "/coptic-school1/",
   "name": "مدرسة القبطي الصغيرة",
   "short_name": "القبطي الصغيرة",
   "description": "تعلم اللغة القبطية البحيرية للأطفال باللعب والرسم والألحان",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/coptic-school1/index.html",
+  "scope": "/coptic-school1/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "dir": "rtl",
@@ -12,13 +13,13 @@
   "background_color": "#FEF9E7",
   "icons": [
     {
-      "src": "./coptic_school_icon_512x512.png",
+      "src": "https://polasamy3011-byte.github.io/coptic-school1/coptic_school_icon_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./coptic_school_icon_512x512.png",
+      "src": "https://polasamy3011-byte.github.io/coptic-school1/coptic_school_icon_512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
