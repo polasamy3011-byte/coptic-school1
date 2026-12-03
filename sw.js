@@ -1,5 +1,5 @@
-const CACHE_NAME = 'coptic-school-offline-v1';
-const ASSETS = ['./', './index.html'];
+const CACHE_NAME = 'coptic-school-offline-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './coptic_school_icon_512x512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -18,7 +18,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
-  // Network-first for HTML & Firebase, cache fallback when offline
   if (url.includes('firestore.googleapis.com') || url.includes('identitytoolkit.googleapis.com')) return;
   e.respondWith(
     fetch(e.request)
