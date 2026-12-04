@@ -345,8 +345,8 @@
     <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
         <div class="bg-gradient-to-l from-amber-100 via-yellow-50 to-amber-100 border-2 border-amber-400 rounded-3xl p-3 sm:px-5 flex items-center justify-between gap-3 shadow-sm">
             <div class="flex items-center gap-3">
-                <!-- رسم SVG لطيف لطائر أبو منجل القبطي الصغير -->
-                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl border-2 border-amber-400 flex items-center justify-center shrink-0 mascot-float shadow-sm">
+                <!-- رسم SVG لطيف لطائر أبو منجل القبطي الصغير (يتطور مع نجومك!) -->
+                <div id="mascotAvatarContainer" class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-2xl border-2 border-amber-400 flex items-center justify-center shrink-0 mascot-float shadow-sm">
                     <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-11 sm:h-11">
                         <circle cx="32" cy="34" r="18" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2.5"/>
                         <path d="M22 44 C26 52, 38 52, 42 44" fill="#1E3A8A"/>
@@ -358,14 +358,22 @@
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span class="inline-block bg-indigo-900 text-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full">
-                            صديقك المرشد «توت» 🪶
+                        <span id="mascotTitleBadge" class="inline-block bg-indigo-900 text-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full">
+                            توت الصغير 🪶
                         </span>
                         <span id="streakBadgePill" class="inline-flex items-center gap-1 bg-orange-100 text-orange-800 border border-orange-300 text-[11px] font-black px-2.5 py-0.5 rounded-full" title="سلسلة الأيام المتتالية (كل 3 أيام = +5 نجوم)">
                             🔥 <strong id="streakCountText">1</strong> يوم متتالي
                         </span>
                         <button type="button" id="copticTodayBadgeBtn" onclick="switchMainTab('weekly')" class="inline-flex items-center gap-1 bg-blue-100 hover:bg-blue-200 text-indigo-950 border border-indigo-300 text-[11px] font-black px-2.5 py-0.5 rounded-full cursor-pointer transition-all" title="التقويم القبطي اليوم وتحدي الأرقام">
                             📅 <span id="copticTodayBadgeText">التقويم القبطي</span>
+                        </button>
+                        <button type="button" id="quickDailyGiftBtn" class="kid-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-amber-500 text-indigo-950 border-2 border-indigo-950 text-xs font-black px-3 py-1 rounded-full cursor-pointer shadow">
+                            🎰 <span id="quickGiftBtnText">صناديق الحظ اليومية!</span>
+                            <span id="dailyGiftAlertDot" class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+                        </button>
+                        <button type="button" id="openDailyHubBtn" class="kid-btn inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-white text-xs font-black px-3.5 py-1 rounded-full cursor-pointer shadow">
+                            📋 <span>المهام اليومية</span>
+                            <span id="dailyHubAlertDot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
                         </button>
                     </div>
                     <p id="mascotMessage" class="text-xs sm:text-base font-extrabold text-indigo-950">
@@ -678,6 +686,16 @@
                     <!-- قائمة الأسئلة -->
                     <div id="weeklyQuestionsContainer" class="space-y-4">
                         <!-- يتم توليد الأسئلة ديناميكياً -->
+                    </div>
+
+                    <!-- تحدي الأسئلة اللانهائي -->
+                    <div class="bg-gradient-to-l from-emerald-50 to-amber-50 border-2 border-emerald-400 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">♾️ تحدي لا نهائي (+٢ ⭐ لكل إجابة)</span>
+                            <button type="button" id="nextEndlessQuestionBtn" class="text-xs font-black text-indigo-900 hover:underline">🔄 سؤال جديد ⬅️</button>
+                        </div>
+                        <p id="endlessQuestionText" class="text-sm sm:text-base font-black text-indigo-950"></p>
+                        <div id="endlessQuestionOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
                     </div>
                 </div>
 
@@ -1280,7 +1298,7 @@
              ====================================== -->
         <section id="section-games" class="app-section hidden space-y-5">
             <!-- اختيار اللعبة -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <button id="selectGame1Btn" class="kid-btn manuscript-card rounded-3xl p-4 flex items-center gap-3 text-right border-4 border-amber-500 bg-amber-50/50">
                     <div class="w-12 h-12 rounded-2xl bg-indigo-900 text-amber-300 flex items-center justify-center text-2xl shrink-0">🎧</div>
                     <div>
@@ -1318,6 +1336,22 @@
                     <div>
                         <h3 class="text-sm font-black text-indigo-950">لعبة ٥: كروت الذاكرة 3D</h3>
                         <p class="text-[11px] font-bold text-slate-600">طابق الكلمات قبل انتهاء الوقت!</p>
+                    </div>
+                </button>
+
+                <button id="selectGame6Btn" class="kid-btn manuscript-card rounded-3xl p-4 flex items-center gap-3 text-right opacity-85 hover:opacity-100">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-2xl shrink-0">⚡</div>
+                    <div>
+                        <h3 class="text-sm font-black text-indigo-950">لعبة ٦: تحدي السرعة</h3>
+                        <p class="text-[11px] font-bold text-slate-600">أجب أسرع واجمع نجوم بلا نهاية!</p>
+                    </div>
+                </button>
+
+                <button id="selectGame7Btn" class="kid-btn manuscript-card rounded-3xl p-4 flex items-center gap-3 text-right opacity-85 hover:opacity-100">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-800 text-amber-300 flex items-center justify-center text-2xl shrink-0">🎯</div>
+                    <div>
+                        <h3 class="text-sm font-black text-indigo-950">لعبة ٧: صياد المعاني</h3>
+                        <p class="text-[11px] font-bold text-slate-600">طابق الكلمة بمعناها (+٢ ⭐)!</p>
                     </div>
                 </button>
             </div>
@@ -1455,6 +1489,44 @@
 
                 <div id="memoryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
                     <!-- يتم توليد الكروت ثلاثية الأبعاد ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- حاوية اللعبة 6: تحدي السرعة اللانهائي (⚡) -->
+            <div id="game6Container" class="manuscript-card rounded-3xl p-5 sm:p-8 hidden text-center space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-right">
+                        <h3 class="text-lg sm:text-xl font-black text-indigo-950">⚡ لعبة ٦: تحدي السرعة اللانهائي</h3>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">كل إجابة صح تزوّد +٢ ثانية، وكل ٣ إجابات صح = +٢ نجمة ⭐ بلا نهاية!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-rose-100 border border-rose-300 text-rose-800 px-3 py-1 rounded-full text-xs font-black">⏱️ <strong id="g6Timer">30</strong> ث</span>
+                        <span class="bg-amber-100 border border-amber-400 text-amber-950 px-3 py-1 rounded-full text-xs font-black">🔥 <strong id="g6Score">0</strong></span>
+                        <button type="button" id="g6StartBtn" class="kid-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-xl text-xs font-black">🚀 ابدأ التحدي</button>
+                    </div>
+                </div>
+                <div id="g6Stage" class="bg-gradient-to-b from-indigo-950 to-blue-950 text-white rounded-3xl p-6 border-4 border-amber-400 space-y-4">
+                    <div id="g6QuestionWord" class="coptic-font text-4xl sm:text-5xl font-bold text-amber-300">Ⲁⲅⲁⲡⲏ</div>
+                    <p id="g6QuestionPrompt" class="text-xs sm:text-sm font-bold text-blue-200">اضغط «🚀 ابدأ التحدي» لاختيار المعنى الصحيح بسرعة!</p>
+                    <div id="g6OptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto"></div>
+                </div>
+            </div>
+
+            <!-- حاوية اللعبة 7: صياد المعاني اللانهائي (🎯) -->
+            <div id="game7Container" class="manuscript-card rounded-3xl p-5 sm:p-8 hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black text-indigo-950">🎯 لعبة ٧: صياد المعاني اللانهائي</h3>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">وصّل كل كلمة قبطية بمعناها وصورتها (+٢ ⭐ لكل جولة بلا توقف!)</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-100 border border-emerald-400 text-emerald-900 px-3 py-1 rounded-full text-xs font-black">الجولات: <strong id="g7Rounds">0</strong></span>
+                        <button type="button" id="g7ResetBtn" class="kid-btn bg-amber-400 hover:bg-amber-500 text-indigo-950 border border-amber-700 px-3.5 py-1.5 rounded-xl text-xs font-black">🔄 جولة جديدة</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-2xl mx-auto">
+                    <div id="g7CopticCol" class="space-y-3"></div>
+                    <div id="g7MeaningCol" class="space-y-3"></div>
                 </div>
             </div>
         </section>
@@ -2087,30 +2159,8 @@
                     </div>
                 </div>
 
-                <!-- التبويب 2: إضافة حسابات وتعديل السكور -->
+                <!-- التبويب 2: إدارة الحسابات والسكور -->
                 <div id="admin-tab-scoring" class="admin-tab-content hidden space-y-4">
-                    <!-- نموذج إضافة أكونت جديد من المشرف -->
-                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-4 space-y-3">
-                        <h4 class="text-sm sm:text-base font-black text-indigo-950 flex items-center gap-1.5">
-                            <span>➕</span>
-                            <span>إضافة حساب جديد (أكونت)</span>
-                        </h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                            <div class="sm:col-span-6">
-                                <label class="text-xs font-extrabold text-slate-700 block mb-1">اسم صاحب الحساب:</label>
-                                <input type="text" id="adminNewAccountName" maxlength="28" placeholder="مثال: بولا المختار" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-bold text-indigo-950" />
-                            </div>
-                            <div class="sm:col-span-3">
-                                <label class="text-xs font-extrabold text-slate-700 block mb-1">السكور الابتدائي:</label>
-                                <input type="number" id="adminNewAccountScore" value="0" min="0" max="9999" class="w-full bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-black text-center text-indigo-950" />
-                            </div>
-                            <div class="sm:col-span-3">
-                                <button id="adminAddAccountBtn" class="kid-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-800 rounded-xl py-2 px-3 text-xs sm:text-sm font-black">
-                                    ✅ إضافة الحساب
-                                </button>
-                            </div>
-                        </div>
-                    </div>
 
                     <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-2">
@@ -2128,9 +2178,14 @@
                                 <span>تصدير كشف متابعة (Excel)</span>
                             </button>
                         </div>
-                        <button id="resetAllScoresBtn" class="kid-btn bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs font-black">
-                            🧹 تصفير سكور الجميع
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="resetAllScoresBtn" class="kid-btn bg-amber-500 hover:bg-amber-600 text-indigo-950 px-3.5 py-2 rounded-xl text-xs font-black">
+                                🧹 تصفير سكور الجميع
+                            </button>
+                            <button type="button" id="deleteAllAccountsBtn" class="kid-btn bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs font-black">
+                                🗑️ حذف جميع الحسابات
+                            </button>
+                        </div>
                     </div>
 
                     <div>
@@ -2452,6 +2507,69 @@
             <div class="bg-indigo-50 border-t-2 border-amber-200 px-4 py-2.5 flex items-center justify-between text-xs font-bold text-indigo-950 shrink-0">
                 <span>🛡️ وضع المشرف مُفعّل — جميع التعديلات تُحفظ تلقائياً.</span>
                 <span id="studioProgressText" class="font-black text-emerald-700">المسجل صوتياً: 0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         1) نافذة صناديق الحظ الـ ٣ (الهدية اليومية المستقلة)
+         ========================================== -->
+    <div id="dailyGiftModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative text-center">
+            <button type="button" id="closeDailyGiftModalBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
+
+            <div class="space-y-1">
+                <span class="inline-block bg-amber-400 text-indigo-950 text-xs font-black px-3 py-1 rounded-full">🎰 صناديق الحظ اليومية</span>
+                <h3 class="text-xl sm:text-2xl font-black text-indigo-950">اختر صندوقك السحري النهاردة!</h3>
+                <p id="dailyGiftSubHint" class="text-xs font-bold text-slate-600">جوه الصناديق: +٣ ⭐ و +٧ ⭐ وصندوق نادر +١٠ ⭐ 👑 — جرّب حظك!</p>
+            </div>
+
+            <div id="luckyChestsGrid" class="grid grid-cols-3 gap-3 py-2"></div>
+
+            <div id="luckyChestResultBanner" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 text-sm font-black text-emerald-900"></div>
+
+            <button type="button" id="goToQuestsFromGiftBtn" class="kid-btn w-full bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-xl py-2.5 text-xs sm:text-sm font-black">
+                📋 عرض مهام اليوم وكلمة اليوم ⬅️
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2) نافذة المهام اليومية المتجددة وكلمة اليوم
+         ========================================== -->
+    <div id="dailyHubModal" class="fixed inset-0 bg-indigo-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="manuscript-card rounded-3xl max-h-[92vh] overflow-y-auto max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl relative">
+            <button type="button" id="closeDailyHubBtn" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-rose-500 hover:text-white font-black text-slate-700 flex items-center justify-center">✕</button>
+
+            <div class="text-center space-y-1">
+                <span class="inline-block bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">📋 تتجدد تلقائياً كل يوم</span>
+                <h3 class="text-xl sm:text-2xl font-black text-indigo-950">مهام النهاردة وكلمة اليوم</h3>
+                <p class="text-xs font-bold text-slate-600">٣ مهام عشوائية جديدة كل يوم من ١٢ تحدي مختلف!</p>
+            </div>
+
+            <!-- كلمة اليوم القبطية -->
+            <div class="bg-indigo-950 text-white border-2 border-amber-400 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span id="dailyWordEmoji" class="text-4xl">🕊️</span>
+                    <div>
+                        <span class="text-[11px] font-black text-amber-300 block">✨ كلمة اليوم القبطية:</span>
+                        <span id="dailyWordCoptic" class="coptic-font text-2xl font-bold text-white">Ⲉⲓⲣⲏⲛⲏ</span>
+                        <span id="dailyWordMeaning" class="text-xs font-bold text-blue-200 block">سلام (إيريني)</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="listenDailyWordBtn" class="kid-btn bg-amber-400 text-indigo-950 px-3 py-1.5 rounded-xl text-xs font-black">🔊 اسمع</button>
+                    <button type="button" id="claimDailyWordBtn" class="kid-btn bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-black">✅ حفظتها (+2 ⭐)</button>
+                </div>
+            </div>
+
+            <!-- المهام اليومية الـ 3 -->
+            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-black text-indigo-950">📋 مهام اليوم المختارة لك:</span>
+                    <span id="dailyQuestsSummary" class="text-xs font-black text-emerald-700">0 / 3</span>
+                </div>
+                <div id="dailyQuestsList" class="space-y-2"></div>
             </div>
         </div>
     </div>
@@ -3247,6 +3365,7 @@
         }
 
         function speakCopticLetterEnglish(englishText, chimeType = null) {
+            if (typeof recordDailyListen === 'function') recordDailyListen();
             if (chimeType) playChime(chimeType);
             setSpeakingWave(true, englishText);
             if ('speechSynthesis' in window) {
@@ -3346,6 +3465,7 @@
         }
 
         function playAudioForKey(key, fallbackEnglish, chimeType = null) {
+            if (typeof recordDailyListen === 'function') recordDailyListen();
             if (customAudioMap.has(key)) {
                 if (chimeType) playChime(chimeType);
                 const audio = new Audio(customAudioMap.get(key).url);
@@ -3363,7 +3483,7 @@
            6. إدارة النجوم والأوسمة والحسابات ولوحة المتصدرين
            ===================================================================== */
         const LOCAL_STORAGE_KEY = 'coptic_school_state_v2';
-        const DAILY_GAME_STAR_CAP = 20;
+        const DAILY_GAME_STAR_CAP = Infinity;
 
         const COPTIC_RANKS = [
             { min: 0,   icon: '🐣', title: 'مبتدئ قبطي', coptic: 'Ⲕⲟⲩϫⲓ', desc: 'بداية جميلة في تعلم حروف لغتنا القبطية' },
@@ -3374,15 +3494,25 @@
 
         function getRankForScore(score) {
             const s = Number(score) || 0;
-            let current = COPTIC_RANKS[0];
-            let next = null;
-            for (let i = 0; i < COPTIC_RANKS.length; i++) {
-                if (s >= COPTIC_RANKS[i].min) {
-                    current = COPTIC_RANKS[i];
-                    next = COPTIC_RANKS[i + 1] || null;
+            if (s < 100) {
+                let current = COPTIC_RANKS[0];
+                let next = COPTIC_RANKS[1];
+                for (let i = 0; i < COPTIC_RANKS.length; i++) {
+                    if (s >= COPTIC_RANKS[i].min) {
+                        current = COPTIC_RANKS[i];
+                        next = COPTIC_RANKS[i + 1] || null;
+                    }
                 }
+                return { current, next };
             }
-            return { current, next };
+            const extraLvl = Math.floor((s - 100) / 50);
+            const curMin = 100 + extraLvl * 50;
+            const nextMin = curMin + 50;
+            const lvlNum = 4 + extraLvl;
+            return {
+                current: { min: curMin, icon: '👑', title: `أسطورة القبطية • مستوى ${lvlNum}`, coptic: 'Ⲣⲉϥϯⲥⲃⲱ', desc: 'مستوى لا نهائي للأبطال المتفوقين!' },
+                next: { min: nextMin, icon: '🌟', title: `أسطورة القبطية • مستوى ${lvlNum + 1}`, coptic: 'Ⲣⲉϥϯⲥⲃⲱ', desc: 'واصل جمع النجوم!' }
+            };
         }
 
         function getTodayDateKey() {
@@ -3585,6 +3715,7 @@
             if (mobileStars) mobileStars.textContent = safeVal;
             if (weeklyBadge) weeklyBadge.textContent = `${safeVal} ⭐`;
             updateRankBadgesUI(safeVal);
+            if (typeof updateTotMascotEvolution === 'function') updateTotMascotEvolution(safeVal);
             if (typeof updateCertificateUI === 'function') updateCertificateUI();
             if (typeof renderShopAndAlbum === 'function') renderShopAndAlbum();
         }
@@ -3692,6 +3823,7 @@
 
                 persistLocalState();
 
+                if (typeof recordDailyPractice === 'function') recordDailyPractice();
                 if (newRank.min > prevRank.min) {
                     triggerConfetti();
                     showToast(newRank.icon, `مبروك! حصلت على وسام جديد: ${newRank.title} (${newRank.coptic})`);
@@ -5035,28 +5167,35 @@
             });
         }
 
-        document.getElementById('adminAddAccountBtn').addEventListener('click', () => {
+        let deleteAllArmed = false;
+        document.getElementById('deleteAllAccountsBtn')?.addEventListener('click', async () => {
             if (!hasAdminPermission('scoring')) return;
-            const name = document.getElementById('adminNewAccountName').value.trim();
-            const score = Number(document.getElementById('adminNewAccountScore').value) || 0;
-            if (!name) {
-                playChime('error');
-                showToast('⚠️', 'اكتب اسم صاحب الحساب أولاً!');
+            const btn = document.getElementById('deleteAllAccountsBtn');
+            if (!deleteAllArmed) {
+                deleteAllArmed = true;
+                if (btn) btn.textContent = '⚠️ اضغط تاني لتأكيد حذف الكل!';
+                setTimeout(() => {
+                    deleteAllArmed = false;
+                    if (btn) btn.textContent = '🗑️ حذف جميع الحسابات';
+                }, 4000);
+                playChime('tap');
                 return;
             }
-            const id = makeStudentId(name);
-            if (id === 'stu_') { playChime('error'); showToast('⚠️', 'اسم غير صالح'); return; }
-            const profile = { id, name, score, answeredIds: [], pinHash: null };
-            playersDirectory.set(id, profile);
-            document.getElementById('adminNewAccountName').value = '';
-            document.getElementById('adminNewAccountScore').value = '0';
+            deleteAllArmed = false;
+            if (btn) btn.textContent = '🗑️ حذف جميع الحسابات';
+            const ids = Array.from(playersDirectory.keys());
+            playersDirectory.clear();
+            logoutStudent();
+            persistLocalState();
             renderLeaderboard();
             renderAdminPlayersList();
             renderExistingAccountChips();
-            playChime('win');
-            showToast('✅', `تم إضافة حساب «${name}» برصيد ${score} نجمة!`);
+            playChime('tap');
+            showToast('🗑️', `تم حذف جميع الحسابات (${ids.length}) نهائياً`);
             if (cloudReady && db && auth && auth.currentUser) {
-                setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_players', id), profile, { merge: true }).catch(() => {});
+                for (const id of ids) {
+                    deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'coptic_players', id)).catch(() => {});
+                }
             }
         });
 
@@ -5543,7 +5682,10 @@
                 if (typeof stopMemoryGameTimer === 'function') stopMemoryGameTimer();
             }
             if (tabName === 'shop' && typeof renderShopAndAlbum === 'function') renderShopAndAlbum();
-            if (tabName === 'hymns' && typeof renderHymnsSection === 'function') renderHymnsSection();
+            if (tabName === 'hymns') {
+                if (typeof dailyHubState !== 'undefined') { dailyHubState.hymnVisited = true; saveDailyHubState(); }
+                if (typeof renderHymnsSection === 'function') renderHymnsSection();
+            }
             if (tabName === 'drawing') {
                 setTimeout(() => resizeTracingCanvas(), 30);
             } else if (tabName === 'games') {
@@ -5767,6 +5909,7 @@
                 drawnPoints = 0; // تصفير عداد الرسم لمنع التكرار لنفس اللوحة
                 renderAlphabetGrid();
 
+                if (typeof recordDailyField === 'function') recordDailyField('draws', 1);
                 if (isFirstTime) {
                     await addStars(scoringRules.drawPoints, 'أحسنت! أتممت رسم حرف جديد');
                 } else {
@@ -5907,11 +6050,12 @@
                         const firstSolve = !sessionProgress.grammarAnswered.has(qIndex);
                         sessionProgress.grammarAnswered.add(qIndex);
                         updateCertificateUI();
+                        if (typeof recordDailyField === 'function') recordDailyField('grammarSolved', 1);
+                        const gramPts = Number(scoringRules.grammarPoints) || 1;
                         if (firstSolve) {
-                            await addStars(scoringRules.grammarPoints, `أحسنت! اجتزت قاعدة: ${item.topic}`);
+                            await addStars(gramPts, `أحسنت! اجتزت قاعدة: ${item.topic}`);
                         } else {
-                            persistLocalState();
-                            showToast('✅', 'إجابة صحيحة! (حصلت على نجوم هذه القاعدة من قبل)');
+                            await addStars(gramPts, `♾️ مراجعة متواصلة! إجابة صحيحة`);
                         }
                         if (sessionProgress.grammarAnswered.size >= totalRulesCount && completedLetters.size >= 32) {
                             triggerConfetti();
@@ -6001,6 +6145,7 @@
 
         document.getElementById('arabicNameInput').addEventListener('input', (e) => {
             updateConvertedNameUI(e.target.value);
+            if (e.target.value.trim().length >= 2 && typeof setDailyFlag === 'function') setDailyFlag('nameConverted');
         });
 
         document.querySelectorAll('.sample-name-btn').forEach(btn => {
@@ -6090,6 +6235,7 @@
                     <span class="bg-amber-100 text-indigo-950 text-[11px] font-black px-3 py-1 rounded-full">🔊 اسمع الكلمة</span>
                 `;
                 card.addEventListener('click', () => {
+                    if (typeof recordDailyField === 'function') recordDailyField('wordsViewed', 1);
                     playAudioForKey(`word_${idx}`, firstLetter.englishSpeech, 'tap');
                 });
                 grid.appendChild(card);
@@ -6136,10 +6282,11 @@
 
         // الألعاب التفاعلية
         function setActiveGameTab(num) {
-            const containers = [1, 2, 3, 4, 5].map(n => document.getElementById(`game${n}Container`));
-            const btns = [1, 2, 3, 4, 5].map(n => document.getElementById(`selectGame${n}Btn`));
+            const containers = [1, 2, 3, 4, 5, 6, 7].map(n => document.getElementById(`game${n}Container`));
+            const btns = [1, 2, 3, 4, 5, 6, 7].map(n => document.getElementById(`selectGame${n}Btn`));
             if (num !== 4 && typeof stopBalloonGame === 'function') stopBalloonGame();
             if (num !== 5 && typeof stopMemoryGameTimer === 'function') stopMemoryGameTimer();
+            if (num !== 6 && typeof stopSpeedGame === 'function') stopSpeedGame();
 
             containers.forEach((el, i) => {
                 if (el) el.classList.toggle('hidden', (i + 1) !== num);
@@ -8017,6 +8164,7 @@
                     playChime('win');
                     g4Score += g4Combo;
                     g4Combo = Math.min(3, g4Combo + 1);
+                    if (typeof setDailyMax === 'function') setDailyMax('balloonComboMax', g4Combo);
                     updateG4Hud();
                     if (g4Score % 3 === 0) {
                         resetDailyGameCounterIfNeeded();
@@ -8298,6 +8446,7 @@
                     if (copticNumQuizLocked) return;
                     if (num === item.val) {
                         copticNumQuizLocked = true;
+                        if (typeof recordDailyField === 'function') recordDailyField('numeralSolved', 1);
                         playChime('win');
                         resetDailyGameCounterIfNeeded();
                         if (sessionProgress.gameStarsToday + 1 <= DAILY_GAME_STAR_CAP) {
@@ -8322,7 +8471,605 @@
             playChime('tap');
         });
 
+        // تحدي الأسئلة اللانهائي في قسم «أسئلة»
+        let endlessLocked = false;
+        function renderEndlessQuestion() {
+            endlessLocked = false;
+            const qEl = document.getElementById('endlessQuestionText');
+            const optsEl = document.getElementById('endlessQuestionOptions');
+            if (!qEl || !optsEl) return;
+
+            const isWordQ = Math.random() < 0.65;
+            let questionText = '';
+            let correctText = '';
+            const opts = [];
+
+            if (isWordQ) {
+                const pool = [...COPTIC_WORDS].sort(() => Math.random() - 0.5);
+                const target = pool[0];
+                questionText = `ما معنى الكلمة القبطية (${target.coptic})؟`;
+                correctText = `${target.emoji} ${target.arabic}`;
+                opts.push(correctText);
+                for (let i = 1; i < pool.length && opts.length < 3; i++) {
+                    const cand = `${pool[i].emoji} ${pool[i].arabic}`;
+                    if (!opts.includes(cand)) opts.push(cand);
+                }
+            } else {
+                const pool = [...COPTIC_ALPHABET].sort(() => Math.random() - 0.5);
+                const target = pool[0];
+                questionText = `ما اسم الحرف القبطي (${target.upper} ${target.lower})؟`;
+                correctText = `${target.arName} (${target.englishSpeech})`;
+                opts.push(correctText);
+                for (let i = 1; i < pool.length && opts.length < 3; i++) {
+                    const cand = `${pool[i].arName} (${pool[i].englishSpeech})`;
+                    if (!opts.includes(cand)) opts.push(cand);
+                }
+            }
+            opts.sort(() => Math.random() - 0.5);
+            qEl.innerHTML = formatCopticText(questionText);
+            optsEl.innerHTML = '';
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'kid-btn bg-white hover:bg-amber-100 text-indigo-950 border-2 border-emerald-400 rounded-xl py-2 px-3 text-xs sm:text-sm font-black';
+                btn.textContent = opt;
+                btn.addEventListener('click', async () => {
+                    if (endlessLocked) return;
+                    if (opt === correctText) {
+                        endlessLocked = true;
+                        if (typeof recordDailyField === 'function') recordDailyField('endlessSolved', 1);
+                        playChime('win');
+                        await addStars(2, '♾️ إجابة ممتازة!');
+                        setTimeout(renderEndlessQuestion, 850);
+                    } else {
+                        playChime('error');
+                        showToast('🤔', 'حاول مرة تانية يا بطل!');
+                    }
+                });
+                optsEl.appendChild(btn);
+            });
+        }
+        document.getElementById('nextEndlessQuestionBtn')?.addEventListener('click', () => {
+            renderEndlessQuestion();
+            playChime('tap');
+        });
+
+        // لعبة ٦: تحدي السرعة اللانهائي (⚡)
+        let g6Timer = null;
+        let g6TimeLeft = 30;
+        let g6Score = 0;
+        let g6Active = false;
+
+        function stopSpeedGame() {
+            g6Active = false;
+            clearInterval(g6Timer);
+            g6Timer = null;
+        }
+
+        function loadNextG6Question() {
+            if (!g6Active) return;
+            const pool = [...COPTIC_WORDS].sort(() => Math.random() - 0.5);
+            const target = pool[0];
+            const choices = [target, pool[1], pool[2], pool[3]].sort(() => Math.random() - 0.5);
+            document.getElementById('g6QuestionWord').innerHTML = formatCopticText(target.coptic);
+            document.getElementById('g6QuestionPrompt').textContent = `النطق: (${target.phonetic}) — اختر المعنى الصحيح بسرعة!`;
+            const grid = document.getElementById('g6OptionsGrid');
+            grid.innerHTML = '';
+            choices.forEach(ch => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'kid-btn bg-white hover:bg-amber-100 text-indigo-950 border-2 border-amber-400 rounded-2xl py-3 px-4 text-sm font-black';
+                btn.textContent = `${ch.emoji} ${ch.arabic}`;
+                btn.addEventListener('click', async () => {
+                    if (!g6Active) return;
+                    if (ch.coptic === target.coptic) {
+                        g6Score++;
+                        if (typeof setDailyMax === 'function') setDailyMax('speedBest', g6Score);
+                        g6TimeLeft = Math.min(60, g6TimeLeft + 2);
+                        document.getElementById('g6Score').textContent = g6Score;
+                        document.getElementById('g6Timer').textContent = g6TimeLeft;
+                        playChime('win');
+                        if (g6Score % 3 === 0) {
+                            await addStars(2, '⚡ سرعة خارقة!');
+                        }
+                        loadNextG6Question();
+                    } else {
+                        playChime('error');
+                        g6TimeLeft = Math.max(1, g6TimeLeft - 2);
+                        document.getElementById('g6Timer').textContent = g6TimeLeft;
+                        showToast('❌', 'إجابة خاطئة (-٢ ثانية)');
+                    }
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        document.getElementById('g6StartBtn')?.addEventListener('click', () => {
+            stopSpeedGame();
+            g6Active = true;
+            g6TimeLeft = 30;
+            g6Score = 0;
+            document.getElementById('g6Timer').textContent = g6TimeLeft;
+            document.getElementById('g6Score').textContent = g6Score;
+            loadNextG6Question();
+            playChime('tap');
+            g6Timer = setInterval(() => {
+                g6TimeLeft--;
+                document.getElementById('g6Timer').textContent = g6TimeLeft;
+                if (g6TimeLeft <= 0) {
+                    stopSpeedGame();
+                    playChime('win');
+                    triggerConfetti();
+                    document.getElementById('g6QuestionPrompt').textContent = `انتهى الوقت! حققت ${g6Score} إجابة صحيحة 🎉 اضغط «🚀 ابدأ التحدي» لجولة جديدة!`;
+                    document.getElementById('g6OptionsGrid').innerHTML = '';
+                }
+            }, 1000);
+        });
+        document.getElementById('selectGame6Btn')?.addEventListener('click', () => {
+            setActiveGameTab(6);
+            playChime('tap');
+        });
+
+        // لعبة ٧: صياد المعاني اللانهائي (🎯)
+        let g7SelectedWordIdx = null;
+        let g7MatchedCount = 0;
+        let g7RoundsDone = 0;
+
+        function initGame7Board() {
+            g7SelectedWordIdx = null;
+            g7MatchedCount = 0;
+            const picked = [...COPTIC_WORDS].sort(() => Math.random() - 0.5).slice(0, 3);
+            const shuffledMeanings = [...picked].map((w, i) => ({ w, i })).sort(() => Math.random() - 0.5);
+
+            const cCol = document.getElementById('g7CopticCol');
+            const mCol = document.getElementById('g7MeaningCol');
+            if (!cCol || !mCol) return;
+            cCol.innerHTML = '';
+            mCol.innerHTML = '';
+
+            picked.forEach((w, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.idx = idx;
+                btn.className = 'g7-cop-btn kid-btn w-full bg-white border-3 border-amber-400 rounded-2xl py-3.5 px-3 coptic-font text-xl sm:text-2xl font-bold text-indigo-950';
+                btn.innerHTML = formatCopticText(w.coptic);
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    document.querySelectorAll('.g7-cop-btn').forEach(b => b.classList.remove('bg-amber-200', 'border-indigo-950'));
+                    btn.classList.add('bg-amber-200', 'border-indigo-950');
+                    g7SelectedWordIdx = idx;
+                    playChime('tap');
+                });
+                cCol.appendChild(btn);
+            });
+
+            shuffledMeanings.forEach(({ w, i }) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'kid-btn w-full bg-indigo-50 hover:bg-indigo-100 border-3 border-indigo-300 rounded-2xl py-3.5 px-3 text-xs sm:text-sm font-black text-indigo-950';
+                btn.textContent = `${w.emoji} ${w.arabic}`;
+                btn.addEventListener('click', async () => {
+                    if (btn.disabled || g7SelectedWordIdx === null) return;
+                    if (g7SelectedWordIdx === i) {
+                        btn.disabled = true;
+                        btn.className = 'w-full bg-emerald-500 text-white border-2 border-emerald-700 rounded-2xl py-3.5 px-3 text-xs sm:text-sm font-black';
+                        const cBtn = document.querySelector(`.g7-cop-btn[data-idx="${i}"]`);
+                        if (cBtn) {
+                            cBtn.disabled = true;
+                            cBtn.className = 'w-full bg-emerald-500 text-white border-2 border-emerald-700 rounded-2xl py-3.5 px-3 coptic-font text-xl font-bold';
+                        }
+                        g7SelectedWordIdx = null;
+                        g7MatchedCount++;
+                        playChime('win');
+                        if (g7MatchedCount === 3) {
+                            g7RoundsDone++;
+                            document.getElementById('g7Rounds').textContent = g7RoundsDone;
+                            await addStars(2, '🎯 أنهيت جولة صياد المعاني!');
+                            setTimeout(initGame7Board, 950);
+                        }
+                    } else {
+                        playChime('error');
+                        showToast('❌', 'معنى غير مطابق! جرّب تاني');
+                    }
+                });
+                mCol.appendChild(btn);
+            });
+        }
+        document.getElementById('g7ResetBtn')?.addEventListener('click', () => { initGame7Board(); playChime('tap'); });
+        document.getElementById('selectGame7Btn')?.addEventListener('click', () => {
+            setActiveGameTab(7);
+            initGame7Board();
+            playChime('tap');
+        });
+
+        // ==========================================
+        // 1) تطوّر طائر «توت» المرشد حسب النجوم (🪶 ← 👑)
+        // ==========================================
+        function updateTotMascotEvolution(stars = totalStars) {
+            const box = document.getElementById('mascotAvatarContainer');
+            const badge = document.getElementById('mascotTitleBadge');
+            if (!box || !badge) return;
+            const s = Number(stars) || 0;
+
+            let title = 'توت الصغير 🪶';
+            let badgeCls = 'inline-block bg-indigo-900 text-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full';
+            let extraSvg = '';
+            let boxBorder = 'border-amber-400 bg-white';
+
+            if (s >= 100) {
+                title = 'توت الملكي 👑';
+                badgeCls = 'inline-block bg-gradient-to-r from-amber-400 to-amber-500 text-indigo-950 border border-indigo-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm';
+                boxBorder = 'border-amber-500 bg-gradient-to-b from-amber-50 to-white ring-2 ring-amber-300';
+                extraSvg = `
+                    <path d="M21 15 L23 7 L28 12 L33 6 L36 14 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/>
+                    <circle cx="50" cy="14" r="2.2" fill="#FBBF24"/>
+                    <circle cx="12" cy="14" r="1.8" fill="#F59E0B"/>
+                    <circle cx="52" cy="46" r="2" fill="#FBBF24"/>
+                `;
+            } else if (s >= 50) {
+                title = 'توت الشماس 🕯️';
+                badgeCls = 'inline-block bg-red-700 text-amber-200 text-[11px] font-black px-2.5 py-0.5 rounded-full';
+                boxBorder = 'border-red-400 bg-amber-50/40';
+                extraSvg = `
+                    <path d="M22 36 L42 46" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="50" cy="36" r="3" fill="#F59E0B"/>
+                    <path d="M50 28 L50 33" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="14" cy="16" r="1.8" fill="#FBBF24"/>
+                `;
+            } else if (s >= 20) {
+                title = 'توت النشيط ✨';
+                badgeCls = 'inline-block bg-emerald-700 text-amber-200 text-[11px] font-black px-2.5 py-0.5 rounded-full';
+                boxBorder = 'border-emerald-400 bg-emerald-50/30';
+                extraSvg = `
+                    <path d="M21 31 Q30 35 37 30" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="49" cy="17" r="2" fill="#FBBF24"/>
+                    <circle cx="13" cy="18" r="1.7" fill="#34D399"/>
+                `;
+            }
+
+            badge.className = badgeCls;
+            badge.textContent = title;
+            box.className = `w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 flex items-center justify-center shrink-0 mascot-float shadow-sm ${boxBorder}`;
+            box.innerHTML = `
+                <svg viewBox="0 0 64 64" class="w-10 h-10 sm:w-11 sm:h-11">
+                    <circle cx="32" cy="34" r="18" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2.5"/>
+                    <path d="M22 44 C26 52, 38 52, 42 44" fill="#1E3A8A"/>
+                    <circle cx="28" cy="24" r="10" fill="#1E3A8A"/>
+                    <circle cx="26" cy="22" r="2.5" fill="#FBBF24"/>
+                    <path d="M18 24 Q8 26 6 35 Q12 31 19 27 Z" fill="#D97706"/>
+                    <path d="M27 14 L29 9 L32 14 Z" fill="#F59E0B"/>
+                    ${extraSvg}
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // 2) نظام صناديق الحظ الـ ٣ + ١٢ مهمة يومية متجددة تلقائياً
+        // ==========================================
+        const DAILY_HUB_KEY = 'coptic_daily_hub_v2';
+        let dailyHubState = {
+            date: '',
+            giftClaimed: false,
+            chosenChestIdx: -1,
+            chestRewards: [3, 7, 10],
+            wordClaimed: false,
+            listens: 0,
+            practices: 0,
+            draws: 0,
+            wordsViewed: 0,
+            grammarSolved: 0,
+            endlessSolved: 0,
+            numeralSolved: 0,
+            speedBest: 0,
+            balloonComboMax: 1,
+            hymnVisited: false,
+            nameConverted: false,
+            claimedQuests: []
+        };
+
+        function getDaySeed(dateStr) {
+            let h = 0;
+            for (let i = 0; i < dateStr.length; i++) h = (h * 31 + dateStr.charCodeAt(i)) >>> 0;
+            return h;
+        }
+
+        function loadDailyHubState() {
+            const today = getTodayDateKey();
+            try {
+                const raw = localStorage.getItem(DAILY_HUB_KEY);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (p && p.date === today) {
+                        Object.assign(dailyHubState, p);
+                        return;
+                    }
+                }
+            } catch (e) {}
+            const seed = getDaySeed(today);
+            const base = [3, 7, 10];
+            const shift = seed % 3;
+            const shuffledChests = [base[shift], base[(shift + 1) % 3], base[(shift + 2) % 3]];
+            dailyHubState = {
+                date: today,
+                giftClaimed: false,
+                chosenChestIdx: -1,
+                chestRewards: shuffledChests,
+                wordClaimed: false,
+                listens: 0,
+                practices: 0,
+                draws: 0,
+                wordsViewed: 0,
+                grammarSolved: 0,
+                endlessSolved: 0,
+                numeralSolved: 0,
+                speedBest: 0,
+                balloonComboMax: 1,
+                hymnVisited: false,
+                nameConverted: false,
+                claimedQuests: []
+            };
+            saveDailyHubState();
+        }
+
+        function saveDailyHubState() {
+            try { localStorage.setItem(DAILY_HUB_KEY, JSON.stringify(dailyHubState)); } catch (e) {}
+            updateDailyHubAlertDot();
+        }
+
+        function getTodayWordObj() {
+            const d = new Date();
+            const dayIdx = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+            return COPTIC_WORDS[dayIdx % COPTIC_WORDS.length];
+        }
+
+        function recordDailyListen() {
+            if (dailyHubState.date !== getTodayDateKey()) loadDailyHubState();
+            dailyHubState.listens = (Number(dailyHubState.listens) || 0) + 1;
+            saveDailyHubState();
+        }
+
+        let suppressPracticeHook = false;
+        function recordDailyPractice() {
+            if (suppressPracticeHook) return;
+            if (dailyHubState.date !== getTodayDateKey()) loadDailyHubState();
+            dailyHubState.practices = (Number(dailyHubState.practices) || 0) + 1;
+            saveDailyHubState();
+        }
+
+        function recordDailyField(field, delta = 1) {
+            if (dailyHubState.date !== getTodayDateKey()) loadDailyHubState();
+            dailyHubState[field] = (Number(dailyHubState[field]) || 0) + delta;
+            saveDailyHubState();
+        }
+
+        function setDailyFlag(field) {
+            if (dailyHubState.date !== getTodayDateKey()) loadDailyHubState();
+            if (!dailyHubState[field]) {
+                dailyHubState[field] = true;
+                saveDailyHubState();
+            }
+        }
+
+        function setDailyMax(field, val) {
+            if (dailyHubState.date !== getTodayDateKey()) loadDailyHubState();
+            if (val > (Number(dailyHubState[field]) || 0)) {
+                dailyHubState[field] = val;
+                saveDailyHubState();
+            }
+        }
+
+        const ALL_DAILY_QUESTS_POOL = [
+            { id: 'dq_listen', title: '🎧 اسمع ٣ حروف أو كلمات قبطية', getCur: () => Math.min(3, dailyHubState.listens), target: 3, reward: 2 },
+            { id: 'dq_draw', title: '✍️ ارسم حرفاً قبطياً في لوحة الرسم', getCur: () => Math.min(1, dailyHubState.draws), target: 1, reward: 3 },
+            { id: 'dq_practice', title: '⭐ اجمع نقاط من الألعاب أو الأسئلة ٣ مرات', getCur: () => Math.min(3, dailyHubState.practices), target: 3, reward: 3 },
+            { id: 'dq_hymn', title: '🎵 افتح مكتبة «ألحاني وصلواتي» واقرأ لحناً', getCur: () => dailyHubState.hymnVisited ? 1 : 0, target: 1, reward: 2 },
+            { id: 'dq_name', title: '👑 اكتب اسمك وشاهده بالقبطي في «اسمك بالقبطي»', getCur: () => dailyHubState.nameConverted ? 1 : 0, target: 1, reward: 2 },
+            { id: 'dq_words', title: '🖼️ اسمع ٣ كلمات من «الكلمات المصورة»', getCur: () => Math.min(3, dailyHubState.wordsViewed), target: 3, reward: 2 },
+            { id: 'dq_word', title: '✨ احفظ كلمة اليوم القبطية', getCur: () => dailyHubState.wordClaimed ? 1 : 0, target: 1, reward: 2 },
+            { id: 'dq_grammar', title: '📖 حل سؤالاً صح في امتحان القواعد', getCur: () => Math.min(1, dailyHubState.grammarSolved), target: 1, reward: 2 },
+            { id: 'dq_endless', title: '♾️ حل سؤالين في التحدي اللانهائي', getCur: () => Math.min(2, dailyHubState.endlessSolved), target: 2, reward: 3 },
+            { id: 'dq_numeral', title: '🔢 حل سؤالاً في تحدي الأرقام القبطية', getCur: () => Math.min(1, dailyHubState.numeralSolved), target: 1, reward: 2 },
+            { id: 'dq_speed', title: '⚡ حقق ٣ إجابات صح في لعبة تحدي السرعة', getCur: () => Math.min(3, dailyHubState.speedBest), target: 3, reward: 4 },
+            { id: 'dq_balloon', title: '🎈 اوصل لـ Combo x2 في لعبة صيد البالونات', getCur: () => Math.min(2, dailyHubState.balloonComboMax), target: 2, reward: 3 }
+        ];
+
+        function getDailyQuestsList() {
+            const today = getTodayDateKey();
+            const seed = getDaySeed(today);
+            const poolCopy = [...ALL_DAILY_QUESTS_POOL];
+            // Deterministic shuffle based on today's date
+            for (let i = poolCopy.length - 1; i > 0; i--) {
+                const j = (seed + i * 7) % (i + 1);
+                [poolCopy[i], poolCopy[j]] = [poolCopy[j], poolCopy[i]];
+            }
+            return poolCopy.slice(0, 3).map(q => ({ ...q, cur: q.getCur() }));
+        }
+
+        function updateDailyHubAlertDot() {
+            const dot = document.getElementById('dailyHubAlertDot');
+            const gDot = document.getElementById('dailyGiftAlertDot');
+            const gTxt = document.getElementById('quickGiftBtnText');
+            const quests = getDailyQuestsList();
+            const hasQuestReady = !dailyHubState.wordClaimed || quests.some(q => q.cur >= q.target && !dailyHubState.claimedQuests.includes(q.id));
+            if (dot) dot.classList.toggle('hidden', !hasQuestReady);
+            if (gDot) gDot.classList.toggle('hidden', dailyHubState.giftClaimed);
+            if (gTxt) gTxt.textContent = dailyHubState.giftClaimed ? 'صندوقك ✓' : 'افتح صندوق الحظ!';
+        }
+
+        function renderDailyGiftModal() {
+            loadDailyHubState();
+            const grid = document.getElementById('luckyChestsGrid');
+            const banner = document.getElementById('luckyChestResultBanner');
+            const subHint = document.getElementById('dailyGiftSubHint');
+            if (!grid) return;
+
+            const rewards = Array.isArray(dailyHubState.chestRewards) && dailyHubState.chestRewards.length === 3
+                ? dailyHubState.chestRewards : [3, 7, 10];
+
+            grid.innerHTML = '';
+            rewards.forEach((val, idx) => {
+                const isChosen = dailyHubState.chosenChestIdx === idx;
+                const isOpened = dailyHubState.giftClaimed;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isOpened;
+
+                if (!isOpened) {
+                    btn.className = 'kid-btn bg-gradient-to-b from-amber-100 to-amber-200 hover:from-amber-200 hover:to-amber-300 border-3 border-amber-500 rounded-2xl p-4 flex flex-col items-center justify-center gap-1.5 shadow-md cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="text-4xl sm:text-5xl animate-pulse">🎁</span>
+                        <span class="text-xs font-black text-indigo-950">صندوق ${idx + 1}</span>
+                    `;
+                    btn.addEventListener('click', async () => {
+                        if (dailyHubState.giftClaimed) return;
+                        dailyHubState.giftClaimed = true;
+                        dailyHubState.chosenChestIdx = idx;
+                        saveDailyHubState();
+                        suppressPracticeHook = true;
+                        await addStars(val, `🎰 مبروك! طلعلك +${val} نجوم من الصندوق!`);
+                        suppressPracticeHook = false;
+                        playChime('win');
+                        triggerConfetti();
+                        renderDailyGiftModal();
+                    });
+                } else {
+                    btn.className = `rounded-2xl p-4 flex flex-col items-center justify-center gap-1 border-2 ${
+                        isChosen ? 'bg-emerald-100 border-emerald-600 ring-2 ring-emerald-400 scale-105' : 'bg-slate-100 border-slate-300 opacity-70'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-3xl sm:text-4xl">${val === 10 ? '👑' : val === 7 ? '🌟' : '⭐'}</span>
+                        <span class="text-sm font-black ${isChosen ? 'text-emerald-900' : 'text-slate-600'}">+${val} ⭐</span>
+                        <span class="text-[10px] font-bold ${isChosen ? 'text-emerald-700' : 'text-slate-400'}">${isChosen ? 'اختيارك!' : 'صندوق آخر'}</span>
+                    `;
+                }
+                grid.appendChild(btn);
+            });
+
+            if (dailyHubState.giftClaimed && banner) {
+                const won = rewards[dailyHubState.chosenChestIdx] || rewards[0];
+                banner.classList.remove('hidden');
+                banner.textContent = `🎉 فتحت صندوق ${dailyHubState.chosenChestIdx + 1} وكسبت +${won} نجوم ⭐! ارجع بكرة لصناديق جديدة!`;
+                if (subHint) subHint.textContent = 'تم استلام هدية النهاردة بنجاح!';
+            } else if (banner) {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function openDailyGiftModal() {
+            renderDailyGiftModal();
+            const m = document.getElementById('dailyGiftModal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function renderDailyHubModal() {
+            loadDailyHubState();
+            const w = getTodayWordObj();
+            document.getElementById('dailyWordEmoji').textContent = w.emoji;
+            document.getElementById('dailyWordCoptic').innerHTML = formatCopticText(w.coptic);
+            document.getElementById('dailyWordMeaning').textContent = `${w.arabic} (${w.phonetic})`;
+            const wordBtn = document.getElementById('claimDailyWordBtn');
+            if (dailyHubState.wordClaimed) {
+                wordBtn.disabled = true;
+                wordBtn.className = 'bg-white/20 text-emerald-200 px-3 py-1.5 rounded-xl text-xs font-black cursor-not-allowed';
+                wordBtn.textContent = '✅ تم الحفظ';
+            } else {
+                wordBtn.disabled = false;
+                wordBtn.className = 'kid-btn bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-black';
+                wordBtn.textContent = '✅ حفظتها (+2 ⭐)';
+            }
+
+            const quests = getDailyQuestsList();
+            const doneCount = quests.filter(q => q.cur >= q.target).length;
+            document.getElementById('dailyQuestsSummary').textContent = `${doneCount} / ${quests.length}`;
+            const qList = document.getElementById('dailyQuestsList');
+            qList.innerHTML = '';
+            quests.forEach(q => {
+                const isDone = q.cur >= q.target;
+                const isClaimed = dailyHubState.claimedQuests.includes(q.id);
+                const row = document.createElement('div');
+                row.className = `rounded-xl p-2.5 border flex items-center justify-between gap-2 ${isClaimed ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50/60 border-amber-200'}`;
+                row.innerHTML = `
+                    <div>
+                        <span class="text-xs font-black text-indigo-950 block">${q.title}</span>
+                        <span class="text-[11px] font-bold text-slate-500">التقدم: ${q.cur} / ${q.target}</span>
+                    </div>
+                    <button type="button" class="q-claim-btn kid-btn px-3 py-1 rounded-lg text-xs font-black shrink-0 ${
+                        isClaimed ? 'bg-emerald-200 text-emerald-900 cursor-not-allowed'
+                        : isDone ? 'bg-amber-400 text-indigo-950 border border-indigo-950'
+                        : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                    }" ${(!isDone || isClaimed) ? 'disabled' : ''}>
+                        ${isClaimed ? '✅ تم' : isDone ? `🎁 استلم +${q.reward}⭐` : `+${q.reward}⭐`}
+                    </button>
+                `;
+                row.querySelector('.q-claim-btn').addEventListener('click', async () => {
+                    if (!isDone || isClaimed) return;
+                    dailyHubState.claimedQuests.push(q.id);
+                    saveDailyHubState();
+                    suppressPracticeHook = true;
+                    await addStars(q.reward, 'مهمة يومية مكتملة!');
+                    suppressPracticeHook = false;
+                    playChime('win');
+                    triggerConfetti();
+                    renderDailyHubModal();
+                });
+                qList.appendChild(row);
+            });
+        }
+
+        document.getElementById('quickDailyGiftBtn')?.addEventListener('click', () => {
+            openDailyGiftModal();
+            playChime('tap');
+        });
+        document.getElementById('closeDailyGiftModalBtn')?.addEventListener('click', () => {
+            const m = document.getElementById('dailyGiftModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        });
+        document.getElementById('goToQuestsFromGiftBtn')?.addEventListener('click', () => {
+            const gm = document.getElementById('dailyGiftModal');
+            if (gm) { gm.classList.add('hidden'); gm.classList.remove('flex'); }
+            renderDailyHubModal();
+            const qm = document.getElementById('dailyHubModal');
+            if (qm) { qm.classList.remove('hidden'); qm.classList.add('flex'); }
+            playChime('tap');
+        });
+
+        document.getElementById('openDailyHubBtn')?.addEventListener('click', () => {
+            renderDailyHubModal();
+            const m = document.getElementById('dailyHubModal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+            playChime('tap');
+        });
+        document.getElementById('closeDailyHubBtn')?.addEventListener('click', () => {
+            const m = document.getElementById('dailyHubModal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        });
+        document.getElementById('listenDailyWordBtn')?.addEventListener('click', () => {
+            const w = getTodayWordObj();
+            const idx = COPTIC_WORDS.indexOf(w);
+            const fl = COPTIC_ALPHABET[w.firstLetterIndex] || COPTIC_ALPHABET[0];
+            playAudioForKey(`word_${idx}`, fl.englishSpeech, 'tap');
+            renderDailyHubModal();
+        });
+        document.getElementById('claimDailyWordBtn')?.addEventListener('click', async () => {
+            if (dailyHubState.wordClaimed) return;
+            dailyHubState.wordClaimed = true;
+            saveDailyHubState();
+            suppressPracticeHook = true;
+            await addStars(2, '✨ حفظت كلمة اليوم!');
+            suppressPracticeHook = false;
+            playChime('win');
+            renderDailyHubModal();
+        });
+
         window.addEventListener('load', async () => {
+            loadDailyHubState();
+            updateTotMascotEvolution(totalStars);
+            if (!dailyHubState.giftClaimed) {
+                setTimeout(() => {
+                    if (!dailyHubState.giftClaimed) openDailyGiftModal();
+                }, 650);
+            }
+            renderEndlessQuestion();
             renderCopticCalendarToday();
             renderCopticNumeralQuiz();
             loadSubAdminsLocal();
