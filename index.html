@@ -1677,6 +1677,82 @@
                 </div>
                 <div id="stickersAlbumGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             </div>
+
+            <!-- 5. كافرات وبوستات السوشيال ميديا (بستايل الموقع القبطي) -->
+            <div class="manuscript-card rounded-3xl p-4 sm:p-6 space-y-4 border-4 border-amber-400">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-indigo-950 flex items-center gap-2">
+                            <span>📱</span>
+                            <span>٥. كافرات وبوستات السوشيال ميديا (بستايل الموقع)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">
+                            افتح تصاميم احترافية باسمك بالعربي والقبطي ونجومك، وحمّلها أو شيرها على فيسبوك وإنستجرام وواتساب!
+                        </p>
+                    </div>
+                    <span class="bg-indigo-900 text-amber-300 text-xs font-black px-3 py-1 rounded-full">✨ جاهزة للمشاركة</span>
+                </div>
+
+                <div id="mediaShopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+                <!-- رفع صورة الشخص للمعاينة والتصميم -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="userMediaPhotoThumb" src="" alt="صورتك" class="hidden w-12 h-12 rounded-full object-cover border-2 border-indigo-950 shrink-0" />
+                        <div class="text-right">
+                            <span class="text-xs sm:text-sm font-black text-indigo-950 block">📸 صمّم بصورتك الشخصية!</span>
+                            <span class="text-[11px] font-bold text-slate-600">ارفع صورتك عشان تتحط جوه الكافر، إطار البروفايل، أو بطاقة البطل القبطي</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label class="kid-btn bg-indigo-900 hover:bg-indigo-800 text-amber-300 border-2 border-amber-400 rounded-xl px-3.5 py-2 text-xs font-black cursor-pointer flex items-center gap-1.5">
+                            <span>📷</span>
+                            <span>ارفع صورتك</span>
+                            <input type="file" id="uploadUserMediaPhotoInput" accept="image/*" class="hidden" />
+                        </label>
+                        <button type="button" id="removeUserMediaPhotoBtn" class="hidden kid-btn bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 rounded-xl px-3 py-2 text-xs font-black">🗑️ إزالة</button>
+                    </div>
+                </div>
+
+                <!-- معاينة الكافر أو البوست ومشاركته -->
+                <div id="mediaPreviewBox" class="bg-gradient-to-b from-indigo-950 via-blue-950 to-indigo-950 rounded-3xl p-4 sm:p-5 border-2 border-amber-400 text-center space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-amber-200 text-xs font-black">
+                        <span id="mediaPreviewTitle">🖼️ معاينة التصميم: كافر فيسبوك الملكي</span>
+                        <span id="mediaPreviewDims" class="bg-white/10 px-2.5 py-0.5 rounded-full">1200 × 630</span>
+                    </div>
+                    <div class="flex justify-center">
+                        <canvas id="mediaShareCanvas" width="1200" height="630" class="max-w-full max-h-[340px] rounded-2xl border-2 border-amber-400 shadow-xl object-contain"></canvas>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <button type="button" id="downloadMediaCardBtn" class="kid-btn bg-amber-400 hover:bg-amber-300 text-indigo-950 border-2 border-white rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                            <span>⬇️</span>
+                            <span>تحميل الصورة (PNG)</span>
+                        </button>
+                        <button type="button" id="shareMediaCardBtn" class="kid-btn bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-white rounded-2xl px-5 py-2.5 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                            <span>📤</span>
+                            <span>مشاركة على السوشيال ميديا</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. شعارات وعبارات قبطية للتصميم -->
+            <div class="manuscript-card rounded-3xl p-4 sm:p-6 space-y-4">
+                <h3 class="text-base sm:text-xl font-black text-indigo-950 flex items-center gap-2">
+                    <span>✍️</span>
+                    <span>٦. شعارات وعبارات قبطية (تظهر على تصميماتك وكافراتك)</span>
+                </h3>
+                <div id="quotesShopGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- 7. ثيمات ألوان للموقع -->
+            <div class="manuscript-card rounded-3xl p-4 sm:p-6 space-y-4">
+                <h3 class="text-base sm:text-xl font-black text-indigo-950 flex items-center gap-2">
+                    <span>🎨</span>
+                    <span>٧. ثيمات ومظاهر الموقع</span>
+                </h3>
+                <div id="themesShopGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
         </section>
 
         <!-- ======================================
@@ -7894,6 +7970,10 @@
             { id: 'chanter', icon: '🎶', name: 'مرتل الألحان', cost: 35 },
             { id: 'builder', icon: '⛪', name: 'باني الكنائس', cost: 45 },
             { id: 'knight', icon: '🛡️', name: 'فارس النور', cost: 60 },
+            { id: 'dove', icon: '🕊️', name: 'حمامة السلام', cost: 18 },
+            { id: 'candle', icon: '🕯️', name: 'حامل الشمعة', cost: 22 },
+            { id: 'artist', icon: '🎨', name: 'فنان المخطوطات', cost: 32 },
+            { id: 'star_king', icon: '🌟', name: 'كوكب الصبح', cost: 55 },
             { id: 'hero', icon: '🏆', name: 'بطل القبطية', cost: 80 }
         ];
 
@@ -7934,6 +8014,36 @@
             { id: 'archangel', icon: '⚔️', name: 'الملاك ميخائيل', condText: 'اجمع ١٠٠ نجمة ⭐', check: () => totalStars >= 100 }
         ];
 
+        const SHOP_MEDIA_ITEMS = [
+            { id: 'fb_cover', icon: '🖼️', name: 'كافر فيسبوك الملكي', desc: '1200×630 • غلاف فيسبوك وتويتر', w: 1200, h: 630, cost: 0 },
+            { id: 'profile_frame', icon: '📸', name: 'إطار بروفايل بصورتك', desc: '1080×1080 • إطار قبطي لصورتك', w: 1080, h: 1080, cost: 5 },
+            { id: 'hero_id_card', icon: '🪪', name: 'كارت هوية البطل القبطي', desc: '1200×750 • بطاقة رسمية بصورتك', w: 1200, h: 750, cost: 10 },
+            { id: 'ig_story', icon: '📱', name: 'ستوري إنستجرام وواتساب', desc: '1080×1920 • حالة عمودية فخمة', w: 1080, h: 1920, cost: 8 },
+            { id: 'ig_post', icon: '🏆', name: 'بوست إنجازي ونجومي', desc: '1080×1080 • بوست مربع للميديا', w: 1080, h: 1080, cost: 12 },
+            { id: 'mobile_wall', icon: '✨', name: 'خلفية موبايل قبطية', desc: '1080×1920 • باسمك بالقبطي', w: 1080, h: 1920, cost: 20 }
+        ];
+
+        const SHOP_QUOTES = [
+            { id: 'q_agapi', coptic: 'Ⲁⲅⲁⲡⲏ', name: 'Ⲁⲅⲁⲡⲏ • محبة', cost: 0 },
+            { id: 'q_irini', coptic: 'Ⲉⲓⲣⲏⲛⲏ', name: 'Ⲉⲓⲣⲏⲛⲏ • سلام للجميع', cost: 5 },
+            { id: 'q_nainan', coptic: 'Ⲡ̀ϭⲟⲓⲥ ⲛⲁⲓ ⲛⲁⲛ', name: 'Ⲡ̀ϭⲟⲓⲥ ⲛⲁⲓ ⲛⲁⲛ • يا رب ارحمنا', cost: 8 },
+            { id: 'q_shoukri', coptic: 'Ϣⲉⲡϩ̀ⲙⲟⲧ', name: 'Ϣⲉⲡϩ̀ⲙⲟⲧ • صلاة الشكر', cost: 10 },
+            { id: 'q_alleluia', coptic: 'Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ', name: 'Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ • سبحوا الله', cost: 15 },
+            { id: 'q_light', coptic: 'Ⲟⲩⲱⲓⲛⲓ', name: 'Ⲟⲩⲱⲓⲛⲓ • نور المسيح', cost: 20 }
+        ];
+
+        const SHOP_THEMES = [
+            { id: 'classic', icon: '📜', name: 'المخطوطة الكلاسيكية', bg: '#FEF9E7', cost: 0 },
+            { id: 'emerald', icon: '🌿', name: 'الفجر الزمردي', bg: '#ECFDF5', cost: 12 },
+            { id: 'sky', icon: '🕊️', name: 'سماء الإسكندرية', bg: '#EFF6FF', cost: 18 },
+            { id: 'gold_sun', icon: '🌅', name: 'شمس الصعيد الذهبية', bg: '#FFFBEB', cost: 22 },
+            { id: 'royal_rose', icon: '🌺', name: 'نيروز ملكي دافئ', bg: '#FFF1F2', cost: 25 },
+            { id: 'violet', icon: '🟣', name: 'أرجوان ملكي هادئ', bg: '#FAF5FF', cost: 30 }
+        ];
+
+        let uploadedUserMediaPhoto = '';
+        let uploadedUserMediaImgObj = null;
+
         const SHOP_STORAGE_KEY = 'coptic_school_shop_v7';
         let shopState = {
             spentStars: 0,
@@ -7942,7 +8052,13 @@
             unlockedFrames: ['none'],
             equippedFrame: 'none',
             unlockedTitles: ['none'],
-            equippedTitle: 'none'
+            equippedTitle: 'none',
+            unlockedMedia: ['fb_cover'],
+            equippedMedia: 'fb_cover',
+            unlockedQuotes: ['q_agapi'],
+            equippedQuote: 'q_agapi',
+            unlockedThemes: ['classic'],
+            equippedTheme: 'classic'
         };
 
         function getShopAvailableStars() {
@@ -7978,6 +8094,8 @@
             const av = SHOP_AVATARS.find(a => a.id === shopState.equippedAvatar) || SHOP_AVATARS[0];
             const navEl = document.getElementById('navEquippedAvatar');
             if (navEl) navEl.textContent = av.icon;
+            const th = SHOP_THEMES.find(t => t.id === shopState.equippedTheme) || SHOP_THEMES[0];
+            if (document.body && th.bg) document.body.style.backgroundColor = th.bg;
         }
 
         function renderShopCollectionGrid(gridId, items, unlockedArr, equippedId, onEquip, onBuy, isTitle = false) {
@@ -8098,7 +8216,332 @@
                 const badge = document.getElementById('stickersProgressBadge');
                 if (badge) badge.textContent = `مفتوح: ${unlockedCount} / ${COPTIC_STICKERS.length}`;
             }
+
+            // 5. كافرات وبوستات السوشيال ميديا
+            if (!Array.isArray(shopState.unlockedMedia)) shopState.unlockedMedia = ['fb_cover'];
+            if (!shopState.equippedMedia) shopState.equippedMedia = 'fb_cover';
+            renderShopCollectionGrid(
+                'mediaShopGrid', SHOP_MEDIA_ITEMS, shopState.unlockedMedia, shopState.equippedMedia,
+                (item) => {
+                    shopState.equippedMedia = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('tap');
+                    showToast(item.icon, `تم اختيار تصميم «${item.name}»!`);
+                },
+                (item) => {
+                    shopState.spentStars = (Number(shopState.spentStars) || 0) + item.cost;
+                    if (!shopState.unlockedMedia.includes(item.id)) shopState.unlockedMedia.push(item.id);
+                    shopState.equippedMedia = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('win'); triggerConfetti();
+                    showToast(item.icon, `مبروك! فتحت تصميم «${item.name}» للمشاركة!`);
+                }
+            );
+            renderMediaShareCanvas();
+
+            // 6. عبارات وشعارات قبطية للتصميم
+            if (!Array.isArray(shopState.unlockedQuotes)) shopState.unlockedQuotes = ['q_agapi'];
+            if (!shopState.equippedQuote) shopState.equippedQuote = 'q_agapi';
+            renderShopCollectionGrid(
+                'quotesShopGrid', SHOP_QUOTES, shopState.unlockedQuotes, shopState.equippedQuote,
+                (item) => {
+                    shopState.equippedQuote = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('tap');
+                    showToast('✍️', `تم اختيار شعار «${item.coptic}» لتصميماتك!`);
+                },
+                (item) => {
+                    shopState.spentStars = (Number(shopState.spentStars) || 0) + item.cost;
+                    if (!shopState.unlockedQuotes.includes(item.id)) shopState.unlockedQuotes.push(item.id);
+                    shopState.equippedQuote = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('win'); triggerConfetti();
+                    showToast('✍️', `مبروك! فتحت شعار «${item.coptic}»!`);
+                },
+                true
+            );
+
+            // 7. ثيمات ألوان الموقع
+            if (!Array.isArray(shopState.unlockedThemes)) shopState.unlockedThemes = ['classic'];
+            if (!shopState.equippedTheme) shopState.equippedTheme = 'classic';
+            renderShopCollectionGrid(
+                'themesShopGrid', SHOP_THEMES, shopState.unlockedThemes, shopState.equippedTheme,
+                (item) => {
+                    shopState.equippedTheme = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('tap');
+                    showToast(item.icon, `تم تفعيل ثيم «${item.name}»!`);
+                },
+                (item) => {
+                    shopState.spentStars = (Number(shopState.spentStars) || 0) + item.cost;
+                    if (!shopState.unlockedThemes.includes(item.id)) shopState.unlockedThemes.push(item.id);
+                    shopState.equippedTheme = item.id;
+                    saveShopState(); renderShopAndAlbum(); playChime('win'); triggerConfetti();
+                    showToast(item.icon, `مبروك! اقتنيت ثيم «${item.name}»!`);
+                }
+            );
         }
+
+        document.getElementById('uploadUserMediaPhotoInput')?.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                uploadedUserMediaPhoto = await compressImageFile(file, 720, 0.88, false);
+                const img = new Image();
+                img.onload = () => {
+                    uploadedUserMediaImgObj = img;
+                    const th = document.getElementById('userMediaPhotoThumb');
+                    const rm = document.getElementById('removeUserMediaPhotoBtn');
+                    if (th) { th.src = uploadedUserMediaPhoto; th.classList.remove('hidden'); }
+                    if (rm) rm.classList.remove('hidden');
+                    renderMediaShareCanvas();
+                    playChime('win');
+                    showToast('📸', 'تم وضع صورتك جوه التصميم! شوف المعاينة تحت');
+                };
+                img.src = uploadedUserMediaPhoto;
+            } catch (err) {
+                showToast('❌', 'تعذر قراءة الصورة');
+            }
+            e.target.value = '';
+        });
+
+        document.getElementById('removeUserMediaPhotoBtn')?.addEventListener('click', () => {
+            uploadedUserMediaPhoto = '';
+            uploadedUserMediaImgObj = null;
+            document.getElementById('userMediaPhotoThumb')?.classList.add('hidden');
+            document.getElementById('removeUserMediaPhotoBtn')?.classList.add('hidden');
+            renderMediaShareCanvas();
+            playChime('tap');
+        });
+
+        function drawCircularUserPhoto(c, img, cx, cy, r, borderColor = '#F59E0B', borderW = 10) {
+            c.save();
+            c.beginPath();
+            c.arc(cx, cy, r, 0, Math.PI * 2);
+            c.closePath();
+            c.clip();
+            const side = Math.min(img.width, img.height) || 1;
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            c.drawImage(img, sx, sy, side, side, cx - r, cy - r, r * 2, r * 2);
+            c.restore();
+
+            c.save();
+            c.strokeStyle = borderColor;
+            c.lineWidth = borderW;
+            c.beginPath();
+            c.arc(cx, cy, r, 0, Math.PI * 2);
+            c.stroke();
+            c.restore();
+        }
+
+        function renderMediaShareCanvas() {
+            const canvas = document.getElementById('mediaShareCanvas');
+            if (!canvas) return;
+            const item = SHOP_MEDIA_ITEMS.find(m => m.id === shopState.equippedMedia) || SHOP_MEDIA_ITEMS[0];
+            const titleEl = document.getElementById('mediaPreviewTitle');
+            const dimsEl = document.getElementById('mediaPreviewDims');
+            if (titleEl) titleEl.textContent = `${item.icon} معاينة: ${item.name}`;
+            if (dimsEl) dimsEl.textContent = `${item.w} × ${item.h}`;
+
+            canvas.width = item.w;
+            canvas.height = item.h;
+            const c = canvas.getContext('2d');
+            const W = item.w;
+            const H = item.h;
+
+            const studentName = currentStudentName || (document.getElementById('arabicNameInput')?.value || '').trim() || 'بطل القبطي';
+            const copticName = transliterateArabicToCoptic(studentName);
+            const rank = getRankForScore(totalStars).current;
+            const av = SHOP_AVATARS.find(a => a.id === shopState.equippedAvatar) || SHOP_AVATARS[0];
+            const titleObj = SHOP_TITLES.find(t => t.id === shopState.equippedTitle);
+            const quoteObj = SHOP_QUOTES.find(q => q.id === shopState.equippedQuote) || SHOP_QUOTES[0];
+            const curProfile = currentStudentId ? playersDirectory.get(currentStudentId) : null;
+            const studentCls = curProfile?.studentClass || 'مدرسة القبطي الصغيرة';
+
+            const isWall = item.id === 'mobile_wall';
+            const grad = c.createLinearGradient(0, 0, W, H);
+            if (isWall) {
+                grad.addColorStop(0, '#FEF9E7');
+                grad.addColorStop(0.5, '#FFFDF5');
+                grad.addColorStop(1, '#FEF3C7');
+            } else {
+                grad.addColorStop(0, '#1E1B4B');
+                grad.addColorStop(0.5, '#1E3A8A');
+                grad.addColorStop(1, '#172554');
+            }
+            c.fillStyle = grad;
+            c.fillRect(0, 0, W, H);
+
+            c.strokeStyle = isWall ? 'rgba(217, 119, 6, 0.12)' : 'rgba(251, 191, 36, 0.08)';
+            c.lineWidth = 2;
+            for (let x = -H; x < W + H; x += 48) {
+                c.beginPath(); c.moveTo(x, 0); c.lineTo(x + H, H); c.stroke();
+            }
+
+            const pad = Math.round(Math.min(W, H) * 0.045);
+            c.strokeStyle = '#F59E0B';
+            c.lineWidth = Math.max(8, Math.round(Math.min(W, H) * 0.015));
+            c.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+            c.strokeStyle = isWall ? '#1E3A8A' : 'rgba(254, 243, 199, 0.45)';
+            c.lineWidth = 3;
+            c.strokeRect(pad + 18, pad + 18, W - (pad + 18) * 2, H - (pad + 18) * 2);
+
+            c.fillStyle = isWall ? 'rgba(30, 58, 138, 0.25)' : 'rgba(251, 191, 36, 0.35)';
+            c.font = `bold ${Math.round(Math.min(W, H) * 0.065)}px CopticChurchClassic, NotoSansCopticFallback, serif`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText('Ⲁ', pad + 54, pad + 54);
+            c.fillText('Ⲱ', W - pad - 54, pad + 54);
+            c.fillText('✝', pad + 54, H - pad - 54);
+            c.fillText('✝', W - pad - 54, H - pad - 54);
+
+            const cx = W / 2;
+
+            // 1) تصميم خاص: إطار بروفايل بصورتك (Profile Frame 1080x1080)
+            if (item.id === 'profile_frame') {
+                const pr = 310;
+                const py = H * 0.43;
+                if (uploadedUserMediaImgObj) {
+                    drawCircularUserPhoto(c, uploadedUserMediaImgObj, cx, py, pr, '#FBBF24', 18);
+                } else {
+                    c.fillStyle = 'rgba(255,255,255,0.1)';
+                    c.beginPath(); c.arc(cx, py, pr, 0, Math.PI * 2); c.fill();
+                    c.strokeStyle = '#FBBF24'; c.lineWidth = 14; c.stroke();
+                    c.font = '180px sans-serif'; c.fillStyle = '#FFFFFF';
+                    c.fillText(av.icon, cx, py);
+                }
+                c.fillStyle = '#FCD34D';
+                c.font = 'bold 42px Cairo, sans-serif';
+                c.fillText('✝️ مدرسة القبطي الصغيرة ✝️', cx, H * 0.11);
+
+                c.fillStyle = '#FFFFFF';
+                c.font = '900 58px Cairo, sans-serif';
+                c.fillText(studentName, cx, H * 0.80);
+
+                c.fillStyle = '#FBBF24';
+                c.font = 'bold 56px CopticChurchClassic, NotoSansCopticFallback, serif';
+                c.fillText(copticName, cx, H * 0.88);
+                return;
+            }
+
+            // 2) تصميم خاص: كارت هوية البطل القبطي (1200x750)
+            if (item.id === 'hero_id_card') {
+                c.fillStyle = '#FCD34D';
+                c.font = 'bold 40px Cairo, sans-serif';
+                c.fillText('🪪 بطاقة هوية البطل القبطي • Ⲡⲓⲁⲑⲗⲏⲧⲏⲥ', cx, 115);
+
+                const photoCx = W - 260;
+                const photoCy = H * 0.52;
+                if (uploadedUserMediaImgObj) {
+                    drawCircularUserPhoto(c, uploadedUserMediaImgObj, photoCx, photoCy, 155, '#F59E0B', 12);
+                } else {
+                    c.fillStyle = 'rgba(255,255,255,0.12)';
+                    c.beginPath(); c.arc(photoCx, photoCy, 155, 0, Math.PI * 2); c.fill();
+                    c.strokeStyle = '#F59E0B'; c.lineWidth = 10; c.stroke();
+                    c.font = '130px sans-serif'; c.fillStyle = '#FFFFFF';
+                    c.fillText(av.icon, photoCx, photoCy);
+                }
+
+                c.textAlign = 'right';
+                const tx = W - 470;
+                c.fillStyle = '#FFFFFF';
+                c.font = '900 54px Cairo, sans-serif';
+                c.fillText(studentName, tx, H * 0.36);
+
+                c.fillStyle = '#FBBF24';
+                c.font = 'bold 54px CopticChurchClassic, NotoSansCopticFallback, serif';
+                c.fillText(copticName, tx, H * 0.49);
+
+                c.fillStyle = '#A7F3D0';
+                c.font = 'bold 30px Cairo, sans-serif';
+                c.fillText(`${rank.icon} الوسام: ${rank.title}`, tx, H * 0.62);
+                c.fillText(`🏫 الفصل: ${studentCls}`, tx, H * 0.70);
+                c.fillText(`⭐ الرصيد: ${totalStars} نجمة • ✍️ ${completedLetters.size}/32 حرف`, tx, H * 0.78);
+
+                c.textAlign = 'center';
+                c.fillStyle = '#BFDBFE';
+                c.font = 'bold 26px Cairo, sans-serif';
+                c.fillText(`${quoteObj.name} • مدرسة القبطي الصغيرة`, cx, H - 90);
+                return;
+            }
+
+            // 3) باقي التصاميم (كافر فيسبوك، ستوري، بوست، خلفية) مع دعم صورة الشخص إذا رُفعت
+            const isTall = H > W;
+            const scale = isTall ? W / 1080 : H / 630;
+
+            c.textAlign = 'center';
+            c.fillStyle = isWall ? '#1E3A8A' : '#FCD34D';
+            c.font = `bold ${Math.round(34 * scale)}px Cairo, sans-serif`;
+            c.fillText('✝️ مدرسة القبطي الصغيرة ✝️', cx, isTall ? H * 0.14 : H * 0.16);
+
+            const avatarY = isTall ? H * 0.29 : H * 0.34;
+            if (uploadedUserMediaImgObj) {
+                const rad = Math.round((isTall ? 145 : 88) * scale);
+                drawCircularUserPhoto(c, uploadedUserMediaImgObj, cx, avatarY, rad, '#F59E0B', Math.max(6, Math.round(9 * scale)));
+            } else {
+                c.font = `${Math.round(92 * scale)}px sans-serif`;
+                c.fillText(av.icon, cx, avatarY);
+            }
+
+            c.fillStyle = isWall ? '#B45309' : '#FFFFFF';
+            c.font = `900 ${Math.round(60 * scale)}px Cairo, sans-serif`;
+            c.fillText(studentName, cx, isTall ? H * 0.45 : H * 0.55);
+
+            c.fillStyle = isWall ? '#1E3A8A' : '#FBBF24';
+            c.font = `bold ${Math.round(64 * scale)}px CopticChurchClassic, NotoSansCopticFallback, serif`;
+            c.fillText(copticName, cx, isTall ? H * 0.55 : H * 0.68);
+
+            const statsText = `${rank.icon} ${rank.title}  •  ⭐ ${totalStars} نجمة${titleObj && titleObj.id !== 'none' ? '  •  ' + titleObj.name : ''}`;
+            c.fillStyle = isWall ? '#047857' : '#A7F3D0';
+            c.font = `bold ${Math.round(26 * scale)}px Cairo, sans-serif`;
+            c.fillText(statsText, cx, isTall ? H * 0.69 : H * 0.80);
+
+            c.fillStyle = isWall ? '#475569' : '#BFDBFE';
+            c.font = `bold ${Math.round(24 * scale)}px Cairo, sans-serif`;
+            c.fillText(`${quoteObj.name} • تعلم اللغة القبطية باللعب والرسم`, cx, isTall ? H * 0.85 : H * 0.90);
+        }
+
+        document.getElementById('downloadMediaCardBtn')?.addEventListener('click', () => {
+            renderMediaShareCanvas();
+            const canvas = document.getElementById('mediaShareCanvas');
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = `قبطي_سوشيال_${shopState.equippedMedia || 'cover'}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            playChime('win');
+            showToast('⬇️', 'تم تحميل التصميم بنجاح! جاهز للنشر على السوشيال ميديا');
+        });
+
+        document.getElementById('shareMediaCardBtn')?.addEventListener('click', async () => {
+            renderMediaShareCanvas();
+            const canvas = document.getElementById('mediaShareCanvas');
+            if (!canvas) return;
+            const studentName = currentStudentName || 'بطل القبطي';
+            const shareText = `أنا ${studentName}، جمعت ${totalStars} ⭐ في «مدرسة القبطي الصغيرة» لتعلم اللغة القبطية! ✝️👑`;
+            try {
+                const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+                const file = new File([blob], 'coptic-school-card.png', { type: 'image/png' });
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: 'مدرسة القبطي الصغيرة',
+                        text: shareText,
+                        files: [file]
+                    });
+                    playChime('win');
+                    return;
+                }
+            } catch (e) {
+                if (e && e.name === 'AbortError') return;
+            }
+            // بديل تلقائي لو المتصفح على الكمبيوتر لا يدعم مشاركة الملفات مباشرة
+            const link = document.createElement('a');
+            link.download = `قبطي_سوشيال_${shopState.equippedMedia || 'cover'}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareText).catch(() => {});
+            }
+            playChime('win');
+            showToast('📤', 'تم تحميل الصورة ونسخ جملة المشاركة! ارفعها الآن على فيسبوك أو واتساب');
+        });
 
         // 3) لعبة 4: صيد البالونات القبطية (Arcade Balloon Pop)
         let g4Running = false;
