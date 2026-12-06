@@ -327,7 +327,7 @@
     <!-- ==========================================
          1. الشريط العلوي (Navbar)
          ========================================== -->
-    <header class="bg-gradient-to-l from-indigo-950 via-blue-900 to-indigo-950 text-white border-b-4 border-amber-400 shadow-lg sticky top-0 z-40">
+    <header class="bg-gradient-to-l from-[#10103f] via-indigo-900 to-[#152c69] text-white border-b-4 border-amber-400 shadow-[0_8px_28px_rgba(30,27,75,0.35)] sticky top-0 z-40 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-2.5 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
             
             <!-- الشعار واسم المدرسة + عداد النجوم على الموبايل -->
@@ -339,7 +339,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="text-base sm:text-2xl font-black text-amber-300 tracking-wide leading-tight truncate">
-                            مدرسة القبطي الصغيرة
+                            <span class="bg-gradient-to-l from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent drop-shadow-sm">مدرسة القبطي الصغيرة</span>
                         </h1>
                         <p class="text-[11px] sm:text-sm text-blue-100 font-bold truncate">
                             تعلم اللغة القبطية البحيرية باللعب والرسم
@@ -1866,7 +1866,7 @@
              ====================================== -->
         <section id="section-about" class="app-section hidden space-y-5" data-app-section="about">
             <!-- بطاقة التعريف بالمطور -->
-            <div class="manuscript-card rounded-3xl p-5 sm:p-7">
+            <div class="manuscript-card rounded-3xl p-5 sm:p-7 border-2 border-amber-400 shadow-xl">
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
                     <div class="shrink-0 relative">
                         <div id="aboutDevAvatarFallback" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 border-4 border-indigo-950 flex items-center justify-center text-5xl shadow-lg">
@@ -1887,9 +1887,12 @@
                         <p id="aboutDevBio" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed whitespace-pre-line">
                             أهلاً بكم في «مدرسة القبطي الصغيرة»! قمت بتصميم هذا الموقع لنساعد أطفالنا على حب وتعلّم لغتنا القبطية الجميلة بطريقة تفاعلية ممتعة تجمع بين الرسم والنطق والألعاب.
                         </p>
-                        <div id="aboutDevSocialLinks" class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1"></div>
                     </div>
                 </div>
+            </div>
+            <div class="rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-white via-amber-50 to-yellow-100 p-4 sm:p-5 shadow-lg">
+                <div class="flex items-center justify-center gap-2 mb-3"><span class="text-xl">✨</span><h3 class="text-base sm:text-lg font-black text-indigo-950">تواصل معي</h3><span class="text-xl">✨</span></div>
+                <div id="aboutDevSocialLinks" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
             </div>
 
         </section>
@@ -7229,9 +7232,9 @@
                 if (!href) return;
                 const link = document.createElement('a');
                 link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-                link.className = `inline-flex items-center gap-1.5 ${type.color} text-white border border-white/70 rounded-full px-3 py-1.5 text-xs font-black shadow-sm transition`;
+            link.className = `inline-flex min-h-[58px] items-center justify-center gap-2 ${type.color} text-white border-2 border-white rounded-2xl px-3 py-3 text-sm sm:text-base font-black shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all`;
                 link.setAttribute('aria-label', `${type.label}: ${item.label || type.label}`);
-                link.innerHTML = `<span aria-hidden="true">${type.icon}</span><span>${escapeHtml(item.label || type.label)}</span>`;
+            link.innerHTML = `<span aria-hidden="true" class="text-xl sm:text-2xl leading-none">${type.icon}</span><span class="whitespace-nowrap">${escapeHtml(item.label || type.label)}</span>`;
                 container.appendChild(link);
             });
         }
