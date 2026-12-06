@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coptic-school-offline-v4';
+const CACHE_NAME = 'coptic-school-offline-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './coptic_school_icon_512x512.png'];
 
 self.addEventListener('install', (e) => {

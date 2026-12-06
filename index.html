@@ -1864,7 +1864,7 @@
         <!-- ======================================
              القسم 8: صفحة مستقلة عن المطور («عن المطور»)
              ====================================== -->
-        <section id="section-about" class="app-section hidden space-y-5">
+        <section id="section-about" class="app-section hidden space-y-5" data-app-section="about">
             <!-- بطاقة التعريف بالمطور -->
             <div class="manuscript-card rounded-3xl p-5 sm:p-7">
                 <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
@@ -5282,6 +5282,7 @@
                 btn.className = 'admin-main-tab-btn bg-amber-400 text-indigo-950 border-2 border-white rounded-xl py-2 px-2 text-xs sm:text-sm font-black flex items-center justify-center gap-1';
                 document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
                 document.getElementById(`admin-tab-${t}`).classList.remove('hidden');
+                if (t === 'customization') renderDeveloperSocialLinksAdmin();
                 playChime('tap');
             });
         });
@@ -5864,7 +5865,7 @@
                     btn.className = 'nav-tab-btn shrink-0 bg-blue-950/70 hover:bg-blue-800 text-white border-2 border-blue-700 rounded-2xl py-2 px-3.5 lg:px-2.5 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
                 }
             });
-            document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+        document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
             const target = document.getElementById(`section-${tabName}`);
             if (target) target.classList.remove('hidden');
 
@@ -7213,7 +7214,8 @@
             const raw = String(value || '').trim();
             if (!raw) return '';
             try {
-                const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+                const normalized = raw.startsWith('@') ? `https://www.instagram.com/${raw.slice(1)}/` : /^\+?[\d\s()-]{7,}$/.test(raw) ? `https://wa.me/${raw.replace(/\D/g, '')}` : (/^(https?:\/\/|mailto:|tel:|whatsapp:)/i.test(raw) ? raw : `https://${raw}`);
+                const url = new URL(normalized);
                 return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
             } catch (e) { return ''; }
         }
@@ -7240,7 +7242,7 @@
             if (!Array.isArray(siteCustomization.socialLinks)) siteCustomization.socialLinks = [];
             siteCustomization.socialLinks.forEach((item, index) => {
                 const row = document.createElement('div');
-                row.className = 'grid grid-cols-1 sm:grid-cols-[140px_1fr_1fr_auto] gap-2 bg-white border border-indigo-200 rounded-xl p-2';
+                row.className = 'grid grid-cols-1 sm:grid-cols-[120px_1fr_1.5fr_auto] gap-2 bg-white border border-indigo-200 rounded-xl p-2';
                 const type = document.createElement('select');
                 type.className = 'bg-white border border-amber-300 rounded-lg px-2 py-2 text-xs font-bold text-indigo-950';
                 Object.entries(DEVELOPER_LINK_TYPES).forEach(([value, meta]) => { const option = document.createElement('option'); option.value = value; option.textContent = `${meta.icon} ${meta.label}`; type.appendChild(option); });
@@ -7252,6 +7254,14 @@
                 const url = document.createElement('input'); url.type = 'url'; url.dir = 'ltr'; url.placeholder = 'https://...'; url.value = item.url || '';
                 url.className = 'min-w-0 bg-white border border-amber-300 rounded-lg px-2 py-2 text-xs font-bold text-left';
                 url.addEventListener('input', () => { item.url = url.value.trim(); });
+                url.addEventListener('blur', () => {
+                    const raw = url.value.trim();
+                    if (!raw) return;
+                    if (item.type === 'whatsapp' && /^\+?[\d\s()-]{7,}$/.test(raw)) item.url = `https://wa.me/${raw.replace(/\D/g, '')}`;
+                    else if (item.type === 'instagram' && raw.startsWith('@')) item.url = `https://www.instagram.com/${raw.slice(1)}/`;
+                    else if (!/^https?:\/\//i.test(raw)) item.url = `https://${raw}`;
+                    url.value = item.url;
+                });
                 const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '🗑️'; remove.title = 'حذف الرابط';
                 remove.className = 'kid-btn bg-rose-100 border border-rose-300 rounded-lg px-3 py-2 text-xs';
                 remove.addEventListener('click', () => { siteCustomization.socialLinks.splice(index, 1); renderDeveloperSocialLinksAdmin(); });
@@ -7262,6 +7272,9 @@
             if (!Array.isArray(siteCustomization.socialLinks)) siteCustomization.socialLinks = [];
             siteCustomization.socialLinks.push({ type: 'facebook', label: '', url: '' });
             renderDeveloperSocialLinksAdmin();
+        });
+        document.getElementById('adminDevSocialLinksList')?.addEventListener('input', () => {
+            if (!Array.isArray(siteCustomization.socialLinks)) siteCustomization.socialLinks = [];
         });
 
         function ensureThanksCardsMigrated() {
